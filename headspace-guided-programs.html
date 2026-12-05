@@ -1,47 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reimagining Interactive Activities in Guided Programs — Marjunique Louis</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background-color: #ffffff;
-            color: #000000;
-        }
-        a { transition: opacity 0.2s ease; }
-        a:hover { opacity: 0.5; }
-        .sketch-caption { line-height: 1.4; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reimagining Interactive Activities in Guided Programs, Marjunique Louis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mea+Culpa&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
 </head>
-<body class="antialiased">
-    
-    <!-- Header -->
-    <header class="px-6 md:px-12 lg:px-24 py-12 md:py-16">
-        <div class="max-w-5xl mx-auto">
-            <div class="flex justify-between items-start">
-                <div>
-                    <h1 class="text-xl font-medium mb-1">Marjunique Louis</h1>
-                    <p class="text-sm font-light opacity-60">Design Researcher</p>
-                </div>
-                <nav class="flex gap-6 md:gap-8 text-sm">
-                    <a href="index.html">← Back</a>
-                </nav>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="px-6 md:px-12 lg:px-24">
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="nm" href="index.html">Marjunique Louis</a>
+    <nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="resume.pdf">Resume</a><a href="mailto:marjunique.louis@gmail.com">Email</a></nav>
+  </div>
+</header>
+<main id="main">
         <div class="max-w-5xl mx-auto">
         
-        <!-- Project Header -->
+        
         <section class="mb-16">
-            <h2 class="text-3xl font-medium mb-4">Reimagining Interactive Activities in Guided Programs</h2>
-            <p class="text-sm font-light text-gray-600 mb-8">Headspace — 2023</p>
+            <h1 class="text-3xl font-medium mb-4">Reimagining Interactive Activities in Guided Programs</h1>
+            <p class="text-sm font-light text-gray-600 mb-8">Headspace, 2023</p>
             
             <div class="grid md:grid-cols-3 gap-8 mb-12 text-sm">
                 <div>
@@ -63,9 +45,9 @@
             </p>
         </section>
 
-        <!-- Project Goal -->
+        
         <section class="mb-16 border-t border-gray-200 pt-12">
-            <h3 class="text-xl font-normal mb-6">Project Goal</h3>
+            <h2 class="text-xl font-normal mb-6">Project Goal</h2>
             
             <p class="text-base font-light leading-relaxed mb-6">
                 Guided Programs is where Headspace members work through multi-session courses on stress, sleep, and focus. I explored how the activities inside those programs could become more interactive and personal, so members who fall off a streak, finish a session, or want extra support have a clear, encouraging path back in.
@@ -92,9 +74,9 @@
             </div>
         </section>
 
-        <!-- Sketch Stage -->
+        
         <section class="mb-16 border-t border-gray-200 pt-12">
-            <h3 class="text-xl font-normal mb-6">From Sketch to Open Question</h3>
+            <h2 class="text-xl font-normal mb-6">From Sketch to Open Question</h2>
             <p class="text-base font-light leading-relaxed mb-8">
                 I sketched five concept flows by hand first, low fidelity on purpose, so the team could react to the idea and not the polish. Each sketch carries the open question it raised, which is what actually shaped the screens that came after.
             </p>
@@ -152,9 +134,9 @@
             </div>
         </section>
 
-        <!-- Hi-Fi Resolution -->
+        
         <section class="mb-16 border-t border-gray-200 pt-12">
-            <h3 class="text-xl font-normal mb-6">Resolving the Open Questions</h3>
+            <h2 class="text-xl font-normal mb-6">Resolving the Open Questions</h2>
             <p class="text-base font-light leading-relaxed mb-8">
                 The sketches' open questions about storage and access became the brief for the hi-fi screens. Where would a shared reflection live? Why would sharing with community feel different from sharing with a coach? These three screens are the answer.
             </p>
@@ -178,19 +160,27 @@
             </div>
         </section>
 
-        <!-- Service Blueprint -->
+        
         <section class="mb-16 border-t border-gray-200 pt-12">
-            <h3 class="text-xl font-normal mb-6">Zooming Out: The Service Blueprint</h3>
+            <h2 class="text-xl font-normal mb-6">Zooming Out: The Service Blueprint</h2>
             <p class="text-base font-light leading-relaxed mb-8">
                 Individual screens only tell part of the story. I mapped the full member journey, from intro through activity engagement to program completion, to show how these concepts connect, where a member can opt out, and where the experience repeats for the length of a course.
             </p>
-            <img src="service_blueprint.jpg" alt="Service blueprint titled The Future of Interactive Activities in Guided Programs 2025, showing intro phase, activity engagement phase, and completion phase with member actions and opt-out paths" class="w-full border border-gray-200 rounded">
-            <p class="text-xs font-light text-gray-500 mt-3">Service blueprint spanning the intro, activity engagement, and completion phases of the Guided Programs experience.</p>
+            <figure class="bp" aria-label="Service blueprint: The future of interactive activities in Guided Programs">
+<div class="bp-head"><p class="bp-title">The future of interactive activities in Guided Programs</p><p class="bp-legend"><span class="bp-tag">Key feature</span> marks the moments the concepts were designed around</p></div>
+<div class="bp-grid"><div class="bp-col"><div class="bp-phase"><span>Phase 1</span><h3>Intro</h3></div>
+<p class="bp-lane">Member actions</p><ol class="bp-steps"><li class="bp-step key"><span class="bp-tag">Key feature</span><p>HS asks member if they want to do a course with a coach for extra $$$</p><ul class="bp-branch"><li>Requests info</li><li>Choose a coach?</li><li>No coach</li></ul></li><li class="bp-step"><p>HS member joins a program</p></li></ol>
+<p class="bp-lane">Notes and ideas</p><ul class="bp-notes"><li>Determine how people will sign up to work with a coach.</li><li>Consider how coaches will be assigned to HS members.</li></ul></div><div class="bp-col"><div class="bp-phase"><span>Phase 2</span><h3>Activity engagement</h3></div><p class="bp-loop">Repeats for the duration of the course</p>
+<p class="bp-lane">Member actions</p><ol class="bp-steps"><li class="bp-step"><p>HS member goes through daily program activities</p></li><li class="bp-step"><p>HS member is presented with an activity for their program</p><ul class="bp-branch"><li>Opt out of activity</li></ul></li><li class="bp-step"><p>HS member completes activity</p></li><li class="bp-step"><p>HS member receives results from activity with supportive affirmations (for either positive or negative results)</p></li><li class="bp-step key"><span class="bp-tag">Key feature</span><p>HS member is prompted to share their experience with provider and/or community</p><ul class="bp-branch"><li>Opts out</li></ul></li></ol>
+<p class="bp-lane">Notes and ideas</p><ul class="bp-notes"><li>PDF worksheets for short-term.</li></ul></div><div class="bp-col"><div class="bp-phase"><span>Phase 3</span><h3>Completion</h3></div>
+<p class="bp-lane">Member actions</p><ol class="bp-steps"><li class="bp-step"><p>Share experience and/or insights with provider and/or community</p><ul class="bp-branch"><li>Share with community</li><li>Share with coach</li><li>Opt out</li></ul></li><li class="bp-step"><p>HS member completes program</p></li><li class="bp-step key"><span class="bp-tag">Key feature</span><p>Course recap includes information from program and information about worksheet completion</p></li><li class="bp-step"><p>Prompt asks HS member whether they're interested in participating in other recommended programs</p><ul class="bp-branch"><li>Opts in: relevant programs are presented to HS member, and they choose a different program</li><li>Opts out: HS member is prompted to complete another relevant activity, and chooses one related to other areas of concern</li></ul></li></ol>
+<p class="bp-lane">Notes and ideas</p><ul class="bp-notes"><li>Serve as progress and an environmental cue.</li><li>Serve as progress tracker for all completed exercises and activities in Guided Programs.</li></ul></div></div>
+<figcaption>Recreated from my original service blueprint. <a href="service_blueprint.jpg">View the original image</a>.</figcaption></figure>
         </section>
 
-        <!-- Reflection -->
+        
         <section class="mb-16 border-t border-gray-200 pt-12">
-            <h3 class="text-xl font-normal mb-4">Reflection</h3>
+            <h2 class="text-xl font-normal mb-4">Reflection</h2>
             <p class="text-base font-light leading-relaxed mb-6">
                 This work stayed at the concept stage, handed off as a set of sketches, hi-fi screens, and a service blueprint for the Guided Programs team to evaluate and build on. What it shows is my full process end to end: starting from a rough sketch and an honest open question, resolving that question in a real screen, and then stepping back to check how every piece fits into the larger system a member actually experiences.
             </p>
@@ -198,13 +188,14 @@
 
         </div>
     </main>
-
-    <!-- Footer -->
-    <footer class="px-6 md:px-12 lg:px-24 py-12 border-t border-gray-200">
-        <div class="max-w-5xl mx-auto">
-            <p class="text-xs font-light opacity-40">© 2026 Marjunique Louis</p>
-        </div>
-    </footer>
-
+<footer class="foot">
+  <div class="wrap">
+    <div class="grid">
+      <div><h2>Let's chat.</h2><p class="em"><a href="mailto:marjunique.louis@gmail.com">marjunique.louis@gmail.com</a></p></div>
+      <ul><li><a href="index.html#work">All work</a></li><li><a href="https://linkedin.com/in/marjuniquelouis">LinkedIn</a></li><li><a href="resume.pdf">Resume</a></li></ul>
+    </div>
+    <p class="copy">© 2026 Marjunique Louis</p>
+  </div>
+</footer>
 </body>
 </html>
