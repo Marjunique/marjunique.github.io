@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Word Notebook</title>
+<meta name="claude:search" content="A kid's sight word notebook that looks like a lined school notebook with a pony on the cover. Pick a level and a word, hear it, spell it, mark the tricky letters, then type or finger-write it in a sentence. Finished pages collect in a notebook, with a daily goal and a progress view for grown-ups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.2.5/latin-400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.2.5/latin-700.css" rel="stylesheet">
+<style>
+
+:root{--f:Lexend,Verdana,system-ui,sans-serif}
+:root.od{--f:OpenDyslexic,Lexend,Verdana,sans-serif}
+:root.od body{letter-spacing:0;word-spacing:0}
+.odt{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;cursor:pointer}.odt input{width:24px;height:24px;flex:none}
+:root.od .top h1{font-size:clamp(24px,4vw,36px);line-height:1.3}
+:root.od .w{font-size:20px}:root.od .letters button{font-size:clamp(36px,7vw,58px);line-height:1.4}:root.od .card .cw{font-size:30px;line-height:1.4}:root.od .card p{font-size:18px}
+.tabs .odt{margin-left:auto;color:#fff;flex:none;padding:0 6px}
+@media(max-width:600px){.tabs{flex-wrap:wrap}.tabs .odt{order:-1;width:100%}.tabs button{padding:12px 13px;font-size:16px}:root.od .tabs button{padding:12px 9px;font-size:14px}:root.od .letters button{min-width:30px;font-size:30px;padding:0 2px}}
+:root{color-scheme:light dark;
+--bg:light-dark(#fdf2f6,#1a1420);--cover:light-dark(#d6336c,#8f1f4a);--cover2:light-dark(#b0245a,#6d1638);
+--paper:light-dark(#ffffff,#22202c);--rule:light-dark(#cfe0f7,#33405a);--margin:light-dark(#f4a3bd,#7a3550);
+--ink:light-dark(#22223a,#f1eef6);--soft:light-dark(#5d5b72,#b9b4c8);--gold:light-dark(#f2b705,#f5c542);
+--good:light-dark(#1f8a5b,#5fd39b);--heart:light-dark(#e0306f,#ff6fa0);--chip:light-dark(#fff,#2c2938);--line:light-dark(#ecd5df,#3a3446)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* touch: no double-tap zoom, no text selection or callout on things that are tapped */
+button,a,label,select,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,label,summary,.pic,.m{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f);overflow-x:clip;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cover{background:linear-gradient(160deg,var(--cover),var(--cover2));color:#fff;padding:18px max(4vw,16px) 0;position:relative}
+.top{display:flex;align-items:center;gap:16px;max-width:1100px;margin:0 auto}
+.top h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;font-weight:700}
+.top p{margin:4px 0 0;opacity:.9;font-size:16px}
+.pony{width:96px;height:96px;flex:none}
+.ranch{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#3a2a00;font-weight:700;font-size:18px;border-radius:20px;padding:10px 18px;min-height:56px;text-decoration:none;box-shadow:0 5px 0 #b98a00;flex:none}
+.ranch svg{width:28px;height:28px}
+.count{margin-left:auto;text-align:center;background:rgba(255,255,255,.16);border-radius:18px;padding:8px 14px;flex:none}
+.count b{display:block;font-size:30px;line-height:1}
+.tabs{display:flex;gap:6px;max-width:1100px;margin:16px auto 0;overflow-x:auto}
+.tabs button{padding:12px 20px;border-radius:16px 16px 0 0;background:rgba(255,255,255,.18);color:#fff;font-weight:600;min-height:48px;flex:none}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+.view[hidden]{display:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{min-height:48px;padding:8px 16px;border-radius:24px;background:var(--chip);border:2px solid var(--line);font-weight:600}
+.chip[aria-pressed=true]{background:var(--cover);border-color:var(--cover);color:#fff}
+.chip small{font-weight:400;opacity:.8;margin-left:4px}
+.set{background:var(--paper);border-radius:18px;padding:14px 16px 16px;margin-bottom:14px;border:1px solid var(--line)}
+.set h3{margin:0 0 10px;font-size:16px;color:var(--soft);font-weight:600}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.w{position:relative;min-height:72px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:24px;font-weight:600;padding:8px}
+.w.done{border-color:var(--gold);background:#fff8e1;background:light-dark(#fff8e1,#2f2a1c)}
+.w .shoe{position:absolute;top:4px;right:6px;width:24px;height:24px}
+.hint{color:var(--soft);font-size:16px;margin:0 0 14px}
+/* notebook page */
+.sheet{position:fixed;inset:0;background:rgba(20,10,20,.55);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px;z-index:5}
+.sheet[hidden]{display:none}
+.page{width:min(820px,100%);background:var(--paper);border-radius:14px;position:relative;padding:22px 22px 26px 64px;
+background-image:linear-gradient(90deg,transparent 46px,var(--margin) 46px,var(--margin) 48px,transparent 48px);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.holes{position:absolute;left:14px;top:30px;bottom:30px;display:flex;flex-direction:column;justify-content:space-around}
+.holes i{width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
+.close{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;background:var(--bg);font-size:26px;line-height:1}
+.big{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 50px 4px 0}
+.letters{display:flex;gap:2px;flex-wrap:wrap}
+.letters button{font-size:clamp(44px,9vw,72px);font-weight:700;line-height:1.1;padding:0 4px;border-radius:10px;min-width:44px}
+.letters button.h{color:var(--heart);background:#ffe3ee;background:light-dark(#ffe3ee,#3d2030)}
+.letters button.on{background:var(--gold);color:#22223a}
+.say{width:52px;height:52px;border-radius:50%;background:var(--cover);color:#fff;display:inline-grid;place-items:center;flex:none}
+.say svg{width:26px;height:26px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:48px;padding:10px 18px;border-radius:14px;background:var(--bg);border:2px solid var(--line);font-weight:600}
+.btn.main{background:var(--cover);border-color:var(--cover);color:#fff}
+.btn[aria-pressed=true]{border-color:var(--cover);background:#ffe3ee;background:light-dark(#ffe3ee,#3d2030)}
+.step{margin-top:22px}
+.step h2{font-size:22px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.step h2 span.n{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#22223a;display:inline-grid;place-items:center;font-size:18px;flex:none}
+.small{font-size:16px;color:var(--soft);margin:4px 0 8px}
+input.type,textarea{width:100%;font:600 28px/1.4 var(--f);padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+/* the only ruled lines: one under each line of the typed sentence, spaced to the text so none crosses a word */
+textarea{font-size:24px;font-weight:400;line-height:52px;padding:4px 14px 0;min-height:166px;resize:vertical;background:repeating-linear-gradient(transparent 0 49px,var(--rule) 49px 51px,transparent 51px 52px) 0 4px local,var(--paper)}
+.check{display:flex;gap:3px;flex-wrap:wrap;min-height:44px;margin-top:8px;font-size:30px;font-weight:700}
+.check span{min-width:30px;text-align:center;border-bottom:4px solid var(--line)}
+.check span.ok{color:var(--good);border-color:var(--good)}
+.check span.no{color:var(--soft);border-color:var(--gold)}
+.pad{position:relative;width:100%;height:220px;border-radius:14px;border:2px dashed var(--line);background:var(--paper);touch-action:none;overflow:hidden}
+.pad.tall{height:280px}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.msg{min-height:30px;font-weight:600;color:var(--good);margin-top:8px}
+.save{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* my notebook */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tools input{flex:1 1 220px;font:18px var(--f);padding:10px 14px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--paper);border-radius:14px;padding:14px 16px 16px 40px;position:relative;border:1px solid var(--line);
+background-image:linear-gradient(90deg,transparent 24px,var(--margin) 24px,var(--margin) 26px,transparent 26px)}
+.card .cw{font-size:36px;font-weight:700;line-height:1.1}
+.card .cw .h{color:var(--heart)}
+.card p{font-size:20px;margin:8px 0 0}
+.card p mark{background:#fff1b8;background:light-dark(#fff1b8,#4a3f12);color:inherit;border-radius:4px;padding:0 2px}
+.card img{width:100%;display:block;margin-top:6px;border-radius:8px}
+.card .say{position:absolute;top:10px;right:10px;width:44px;height:44px}
+.card .lv{font-size:16px;color:var(--soft)}
+.card .edit{margin-top:10px;min-height:44px;padding:6px 12px;font-size:15px}
+.empty{background:var(--paper);border-radius:18px;padding:28px;text-align:center;color:var(--soft);border:1px solid var(--line)}
+.grown table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden}
+.grown td,.grown th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.grown td.n{text-align:right;white-space:nowrap}
+.grown pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;font:15px/1.5 var(--f);max-height:320px;overflow:auto}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--gold)}
+.note{font-size:14px;color:var(--soft)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .5s ease-out}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+@media(max-width:600px){.page{padding:18px 14px 22px 40px;background-image:linear-gradient(90deg,transparent 28px,var(--margin) 28px,var(--margin) 30px,transparent 30px)}.holes{left:6px}.holes i{width:12px;height:12px}.pony{width:64px;height:64px}.top p{display:none}.top{flex-wrap:wrap}.ranch{order:3;width:100%;justify-content:center}.count b{font-size:24px}}
+@supports not (color:light-dark(red,blue)){:root{--bg:#fdf2f6;--cover:#d6336c;--cover2:#b0245a;--paper:#ffffff;--rule:#cfe0f7;--margin:#f4a3bd;--ink:#22223a;--soft:#5d5b72;--gold:#f2b705;--good:#1f8a5b;--heart:#e0306f;--chip:#fff;--line:#ecd5df}}
+</style>
+</head>
+<body>
+<div class="demobar"><a href="snowflake-learning-games.html">Back to the case study</a><span>Demo with made-up progress. Nothing you do here is saved.</span></div>
+<style>.demobar{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;align-items:center;background:#1f2f5c;color:#fffdf4;font:500 15px/1.4 Lexend,Verdana,sans-serif;padding:6px 16px}.demobar a{color:#fffdf4;text-underline-offset:4px;min-height:32px;display:inline-flex;align-items:center}</style>
+<script>
+/* demo storage: lives in memory only, filled with sample progress */
+const DEMO={d:{},getItem(k){return k in this.d?this.d[k]:null},setItem(k,v){this.d[k]=String(v)},removeItem(k){delete this.d[k]}},demoHost={use:async()=>null};
+{
+const dAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return d},dKey=n=>{const d=dAgo(n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const W={},pg=(w,l,n,s,h)=>W[w]={word:w,level:l,heart:h||[],typedWord:w,sentence:s,made:dAgo(n).toISOString(),updated:dAgo(n).toISOString()};
+pg('does',9,6,'Does the pony like apples?',[1,2]);pg('many',9,6,'I see many stars.');pg('friend',9,5,'My friend rides a bike.',[2,3]);pg('because',9,3,'I smile because it is sunny.',[2,3]);pg('walk',9,3,'We walk to the barn.',[2]);pg('very',9,3,'The hill is very big.');pg('first',9,1,'I was first in line.');pg('orange',9,1,'The cat is orange.');pg('light',10,0,'Turn on the light.',[2,3]);
+DEMO.setItem('demo-note',JSON.stringify(W));}
+</script>
+
+<header class="cover">
+  <div class="top">
+    <span id="coverPony" style="flex:none"></span>
+    <div><h1>My Word Notebook</h1><p>Snowflake's ranch words, in my own words.</p></div>
+    <div class="count"><b id="todayN">0</b><span id="todayL">of 3 today</span><small style="display:block;opacity:.85;font-size:13px"><span id="madeN">0</span> pages in all</small></div>
+    <a class="ranch" href="play-reading-ranch.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20C3 14 4 6 12 4c8 2 9 10 7 16h-3c1.5-5 1-10-4-11.5C7 10 6.5 15 8 20z" fill="#fff" stroke="#a87b00" stroke-width="1"/></svg>Reading Ranch</a>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="t-make" aria-selected="true" data-v="make">Make a page</button>
+    <button role="tab" id="t-book" aria-selected="false" data-v="book">My notebook</button>
+    <button role="tab" id="t-me" aria-selected="false" data-v="me">My progress</button>
+    <label class="odt" ><input type="checkbox" id="odC">OpenDyslexic letters</label>
+  </nav>
+</header>
+<main>
+  <section class="view" id="v-make">
+    <div class="chips" id="levels"></div>
+    <p class="hint">Tap a word to make its page. <span id="saveNote"></span></p>
+    <div id="sets"></div>
+  </section>
+  <section class="view" id="v-book" hidden>
+    <div class="tools">
+      <input id="find" type="search" placeholder="Find a word" aria-label="Find a word" autocomplete="off">
+      <button class="btn" id="sortBtn" aria-pressed="false">A to Z</button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+  <section class="view" id="v-me" hidden></section>
+  <section class="view grown" id="v-grown" hidden>
+    <h2>Pages made, by level</h2>
+    <table><thead><tr><th>Level</th><th>Progress</th><th class="n">Pages</th></tr></thead><tbody id="lvTable"></tbody></table>
+    <h2>Pages per day</h2>
+    <p class="note">Goal: 3 to 5 new words a day.</p>
+    <table><thead><tr><th>Day</th><th class="n">New pages</th></tr></thead><tbody id="dayTable"></tbody></table>
+    <h2>Pages as text</h2>
+    <p class="note">For the tutor. Handwritten sentences show as "(handwritten)".</p>
+    <div class="row"><button class="btn main" id="copyBtn">Copy text</button><span id="copyMsg" class="note"></span></div>
+    <pre id="report"></pre>
+    <p class="note">Words come from the Lexia High Frequency Words list (levels 3, 5, 6, 9, 10, 14, 16). This is a demo, so nothing is saved.</p>
+  </section>
+</main>
+<footer class="gf"><button id="grownBtn">For grown-ups</button></footer>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Word page">
+  <div class="page" id="page">
+    <div class="holes"><i></i><i></i><i></i><i></i><i></i></div>
+    <button class="close" id="closeBtn" aria-label="Close">&times;</button>
+    <div class="big">
+      <div class="letters" id="letters"></div>
+      <button class="say" id="sayWord" aria-label="Hear the word"></button>
+    </div>
+    <div class="row">
+      <button class="btn" id="spellBtn">Spell it to me</button>
+      <button class="btn" id="heartBtn" aria-pressed="false">Mark the tricky part</button>
+    </div>
+    <p class="small" id="heartTip" hidden>Tap the letters you have to learn by heart. They turn pink.</p>
+
+    <div class="step">
+      <h2><span class="n">1</span>Write the word</h2>
+      <div class="row"><button class="btn" data-m1="type" aria-pressed="true">Type it</button><button class="btn" data-m1="pen" aria-pressed="false">Write with my finger</button></div>
+      <div id="w-type" style="margin-top:10px">
+        <input class="type" id="wordIn" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the word">
+        <div class="check" id="check" aria-hidden="true"></div>
+      </div>
+      <div id="w-pen" hidden style="margin-top:10px">
+        <div class="pad" id="pad1"><canvas></canvas></div>
+        <div class="row" style="margin-top:6px"><button class="btn" data-clear="pad1">Clear</button></div>
+      </div>
+      <div class="msg" id="msg1" aria-live="polite"></div>
+    </div>
+
+    <div class="step">
+      <h2><span class="n">2</span>My sentence</h2>
+      <p class="small" id="prompt"></p>
+      <div class="row"><button class="btn" data-m2="type" aria-pressed="true">Type it</button><button class="btn" data-m2="pen" aria-pressed="false">Write with my finger</button></div>
+      <div id="s-type" style="margin-top:10px">
+        <textarea id="sentIn" aria-label="My sentence"></textarea>
+        <div class="row" style="margin-top:6px"><button class="btn" id="hearSent">Hear my sentence</button></div>
+      </div>
+      <div id="s-pen" hidden style="margin-top:10px">
+        <div class="pad tall" id="pad2"><canvas></canvas></div>
+        <div class="row" style="margin-top:6px"><button class="btn" data-clear="pad2">Clear</button></div>
+      </div>
+    </div>
+
+    <div class="save">
+      <button class="btn main" id="saveBtn">Put it in my notebook</button>
+      <button class="btn" id="delBtn" hidden>Start this page over</button>
+      <span class="msg" id="msg2" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
+<style>
+/* hand-inked look: cream paper, crayon-blue line, pink, butter yellow and brick red */
+:root{--inkline:light-dark(#2f62b5,#9dbcf3);--coat:light-dark(#fffdf4,#24325c);--mark:light-dark(#c4452f,#ff9c86);--shoe:light-dark(#f6d565,#8a6d1c);--star:light-dark(#f6d565,#8a6d1c);--card:light-dark(#fffdf4,#1d2848);--bg:light-dark(#fbf6e3,#131b33);--ink:light-dark(#1f2f5c,#f8f1dc);--line:light-dark(#2f62b5,#9dbcf3);--cover:light-dark(#c4452f,#a5402e);--cover2:light-dark(#c4452f,#a5402e);--paper:light-dark(#fffdf4,#1d2848);--chip:light-dark(#fffdf4,#1d2848);--soft:light-dark(#4b5a84,#c3cdea);--gold:light-dark(#f6d565,#f6d565);--rule:light-dark(#bcd4f6,#3a4f86);--margin:light-dark(#ee8fa9,#9a4a68);--heart:light-dark(#c63f6c,#ff9db9)}
+@supports not (color:light-dark(red,blue)){:root{--inkline:#2f62b5;--coat:#fffdf4;--mark:#c4452f;--shoe:#f6d565;--star:#f6d565;--card:#fffdf4;--bg:#fbf6e3;--ink:#1f2f5c;--line:#2f62b5;--cover:#c4452f;--cover2:#c4452f;--paper:#fffdf4;--chip:#fffdf4;--soft:#4b5a84;--gold:#f6d565;--rule:#bcd4f6;--margin:#ee8fa9;--heart:#c63f6c}}
+
+.cover{background:var(--cover);border-bottom:3px solid var(--inkline)}.top .pony{background:var(--card);border:3px solid var(--inkline);border-radius:50%;width:124px;height:124px;padding:12px 8px 8px}
+.count{background:var(--card);color:var(--ink);border:2.5px solid var(--inkline);border-radius:26px 14px 24px 16px/16px 24px 14px 26px}
+.ranch{color:#1f2f5c;border:2.5px solid var(--inkline);box-shadow:0 4px 0 var(--inkline);border-radius:26px 14px 24px 16px/16px 24px 14px 26px}.ranch svg{width:34px;height:34px}
+.set,.card,.page,.empty,.w,.btn,.chip,input.type,textarea,.tools input{border:2.5px solid var(--inkline)}.set,.card,.w,.empty{border-radius:26px 14px 24px 16px/16px 24px 14px 26px}
+.w.done{border-color:var(--inkline);background:#fbeab0;color:#1f2f5c}.w .shoe{width:28px;height:28px}
+.btn.main,.chip[aria-pressed=true]{border-color:var(--inkline)}.bar{background:color-mix(in srgb,var(--inkline) 22%,var(--paper))}
+.letters button.on{color:#1f2f5c}.w.done{color-scheme:light}
+@media(max-width:600px){.top .pony{width:84px;height:84px}}
+</style>
+<script>
+/* hand-inked art, all original: pony, stars, horseshoe. viewBox of the pony is 0 0 320 280 */
+const INK='var(--inkline)';
+const STAR=(x,y,r,rot=0,fill='none',w=2.6)=>{let d='';const k=[1,.94,1.07,.97,1.04];for(let i=0;i<10;i++){const a=(rot-90+i*36)*Math.PI/180,q=i%2?r*.45:r*k[i/2];d+=(i?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="${fill}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`};
+const FLAKE=(x,y,r,c=INK,w=2.4)=>{let d='';for(let i=0;i<3;i++){const a=(12+i*60)*Math.PI/180,q=r*(1-i*.07);d+=`M${(x-q*Math.cos(a)).toFixed(1)} ${(y-q*Math.sin(a)).toFixed(1)}L${(x+q*Math.cos(a)).toFixed(1)} ${(y+q*Math.sin(a)).toFixed(1)}`}return `<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`};
+/* short brush strokes that follow the crest of the neck and the tail */
+const HAIR=(P,len,n,side,lean)=>{let d='';const at=t=>{const s=t*(P.length-1),i=Math.min(Math.floor(s),P.length-2),f=s-i;return [P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f]};
+ for(let i=0;i<n;i++){const t=i/(n-1),[x,y]=at(t),[a,b]=at(Math.min(1,t+.02)),[c,e]=at(Math.max(0,t-.02)),L=Math.hypot(a-c,b-e)||1,nx=side*-(b-e)/L,ny=side*(a-c)/L,l=len*(.82+.3*((i*37%11)/11)),lx=(a-c)/L*lean,ly=(b-e)/L*lean;
+ d+=`M${x.toFixed(1)} ${y.toFixed(1)}q${(nx*l*.55+lx*2).toFixed(1)} ${(ny*l*.55+ly*2).toFixed(1)} ${(nx*l+lx*l*.7).toFixed(1)} ${(ny*l+ly*l*.7).toFixed(1)}`}return d};
+const CREST=[[231,42],[220,49],[210,61],[202,75],[194,89],[183,100]];
+function ponyArt(o={}){const m=o.mane||'#f3a9bd',w=o.wear||{},line=(d,s=4)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const BODY='M224 45C232 41 242 43 249 50C256 60 261 71 267 83C273 92 283 99 283 108C282 117 273 120 266 117C258 116 252 109 246 104C240 107 234 107 230 108C228 122 231 136 232 150C234 160 231 167 228 173C240 177 254 183 264 192C268 197 266 204 262 210L244 232C246 238 242 246 235 249L223 244C224 237 229 231 235 228L247 206C234 204 218 202 205 196C196 193 192 189 189 186C168 193 146 192 126 185C124 197 117 207 105 216C103 226 106 238 109 249L114 262L89 263L90 250C87 239 84 228 84 218C79 212 81 204 84 197C71 186 60 170 60 150C60 132 71 116 88 110C106 104 126 113 146 112C162 111 174 107 183 100C194 90 199 78 206 66C211 57 216 50 224 45Z';
+return `<g class="ink">
+<path d="M66 128C52 116 38 120 31 134C24 150 32 164 26 180C22 191 16 197 12 202C26 203 39 196 44 182C49 168 44 156 50 146C54 139 60 138 63 136Z" fill="${m}"/>
+<path d="M66 128C52 116 38 120 31 134C24 150 32 164 26 180C22 191 16 197 12 202M63 137C53 142 50 152 50 164C50 182 40 197 24 203M55 130C41 134 40 148 40 162C40 178 32 192 19 202M49 124C36 128 35 142 37 156" fill="none" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+<g fill="var(--coat)" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M80 194C74 206 64 214 60 224C58 236 53 246 47 256L69 261C71 250 76 240 79 228C84 220 92 214 98 206Z"/><path d="M203 192C203 206 204 214 203 224C203 236 201 246 200 260L223 261C221 248 219 238 219 226C220 214 222 208 223 200Z"/></g>
+<path d="${BODY}" fill="var(--coat)" stroke="${INK}" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+${line('M126 185C131 172 130 158 124 147',3.4)}${line('M228 173C221 170 215 165 212 158',3.4)}
+<path d="M89 253L112 252L115 263L88 263ZM226 235L240 242L235 249L222 244ZM201 251L222 252L223 261L200 260ZM50 250L71 254L69 261L46 256Z" fill="${INK}"/>
+${FLAKE(84,136,8,'var(--mark)')}${FLAKE(104,162,6.5,'var(--mark)')}${FLAKE(76,166,5,'var(--mark)')}${FLAKE(110,130,5.500,'var(--mark)')}
+${w.blanket?`<path d="M124 109C140 116 160 113 177 104C180 122 184 140 188 156C168 166 142 166 122 158C125 142 126 126 124 109Z" fill="#7a5fc0" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/><path d="M123 150C143 158 167 157 187 148" fill="none" stroke="#f6d565" stroke-width="5"/>${STAR(153,132,13,6,'#fff6cf',2.4)}`:''}
+<path d="M224 36C209 34 194 46 187 60C181 74 171 82 164 90L184 101C194 90 199 78 206 66C211 57 218 50 227 46Z" fill="${m}"/>
+<path d="${HAIR(CREST,21,15,1,.35)}" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+<path d="M229 45C224 34 226 22 233 12C241 21 244 33 241 45Z" fill="var(--coat)" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>${line('M233 24C231 31 232 37 234 41',2.4)}
+<path d="M238 44C246 46 252 52 253 61C247 58 243 60 240 64C239 57 236 51 231 47Z" fill="${m}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="248" cy="74" rx="4.2" ry="5.2" fill="${INK}"/>${line('M241 66C245 63 250 63 253 65',2.4)}<circle cx="249.500" cy="72" r="1.500" fill="#fff"/>
+${line('M274 103C276 104 276 107 274 108',2.8)}${line('M268 113C264 113 261 111 259 109',2.6)}<circle cx="250" cy="93" r="5.500" fill="#ee9db3" opacity=".75"/>
+${w.flowers?[[214,118,'#ee8fa9'],[219,131,'#f6d565'],[225,144,'#fffdf2'],[230,157,'#9db8ea']].map(([x,y,c])=>`<g transform="translate(${x} ${y})" fill="${c}" stroke="${INK}" stroke-width="1.8">${[0,72,144,216,288].map(a=>`<circle cx="${(6*Math.sin(a*Math.PI/180)).toFixed(1)}" cy="${(-6*Math.cos(a*Math.PI/180)).toFixed(1)}" r="4.6"/>`).join('')}<circle r="3.6" fill="#c4452f"/></g>`).join(''):''}
+${o.bow?`<g transform="translate(217 56) rotate(-28)" fill="#d8473a" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"><path d="M0 0L-16 -11L-15 11ZM0 0L16 -11L15 11Z"/><circle r="5"/></g>`:''}
+${w.hat?`<g transform="translate(236 38) rotate(14)" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M-17 0C-18 -20 -13 -31 -6 -29C-2 -24 3 -24 7 -29C14 -31 18 -20 18 0Z" fill="#c98a52"/><path d="M-17 -8C-6 -4 8 -4 18 -8L18 0L-17 0Z" fill="#d8473a"/><path d="M-36 -5C-18 7 20 7 38 -6C34 8 18 11 0 11C-18 11 -32 8 -36 -5Z" fill="#c98a52"/></g>`:''}</g>`}
+/* starry horseshoe, 0 0 48 48 */
+const shoeArt=(f='var(--shoe)',s=2.6)=>`<path d="M9 7C5 17 4 28 11 36C18 44 30 44 37 36C44 28 43 17 39 7L30 8C33 17 33 25 29 30C26 33 22 33 19 30C15 25 15 17 18 8Z" fill="${f}" stroke="var(--inkline)" stroke-width="${s}" stroke-linejoin="round"/>${[[12.500,20],[24,36.500],[35.500,20]].map(([x,y])=>STAR(x,y,3.900,0,'var(--card)',1.4)).join('')}${[[13,12],[35,12],[15.500,29],[32.500,29]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.300" fill="var(--inkline)"/>`).join('')}`;
+/* crayon edge: a little wobble and grain. One hidden copy per page */
+const CRAYON='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="crayon" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.500" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="1" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 4.250" result="g"/><feComposite in="d" in2="g" operator="in"/></filter></svg>';
+
+const SCENE=(o={},cls='pony')=>`<svg class="${cls}" viewBox="0 0 330 290" role="img" aria-label="Snowflake the pony">${o.defs||''}<g ${o.plain?'':'filter="url(#crayon)"'}><g transform="translate(6 8)">${ponyArt(o)}</g>${o.stars===false?'':STAR(112,56,21,8,'var(--star)',3.2)+STAR(302,176,14,-10,'none',2.8)+STAR(52,66,10,14,'none',2.4)+FLAKE(162,40,8,'var(--mark)',3)+FLAKE(300,44,7,'var(--mark)',3)+FLAKE(292,236,8,'var(--mark)',3)+STAR(160,246,12,4,'var(--star)',2.6)}</g></svg>`;
+document.body.insertAdjacentHTML('afterbegin',CRAYON);
+</script>
+<style>
+.gf{max-width:1100px;margin:0 auto;padding:0 16px 26px;text-align:center}.gf button{color:var(--soft);font-size:14px;min-height:44px;padding:4px 14px;opacity:.8}
+</style>
+<style>
+:root{--hear:var(--cover);--hearc:#fff;--now:#fbeab0;--gobtn:var(--gold)}
+/* the child's own progress page: no percentages, no scores, only what is going well, what to practice and time spent */
+.meh{display:flex;gap:18px;align-items:center;padding:16px 0 6px}.meh svg{width:150px;height:auto;flex:none;margin:0!important}.hs{flex:none}.meh h2{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.15}.meh p{margin:6px 0 0;font-size:20px}
+.mep{background:var(--card);border:2.5px solid var(--inkline,var(--line));border-radius:26px 14px 24px 16px/16px 24px 14px 26px;padding:16px 20px 20px;margin-top:16px}
+.mep h3{margin:0;font-size:24px;display:flex;align-items:center;gap:10px}.mep h3 button{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none;margin-left:auto;background:var(--hear);color:var(--hearc,inherit)}.mep h3 button svg{width:26px;height:26px}
+.mep>p{margin:6px 0 0;font-size:19px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:14px;text-align:center}
+.wk div{padding:8px 2px;border-radius:14px;font-size:16px;line-height:1.3}.wk .t{background:var(--now)}.wk svg{width:min(52px,100%);height:auto;display:block;margin:0 auto 4px}.wk .n svg{opacity:.22}.wk .s svg{opacity:.62}.wk b{display:block;font-weight:600}
+.mel{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.mei{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:600;line-height:1.3;padding:12px 14px;border-radius:18px 12px 16px 10px;min-height:68px;text-align:left}
+.mei.g{background:var(--now);color:#1f2f5c}.mei.g svg{width:36px;height:36px;flex:none}
+button.mei{border:2.5px solid var(--inkline,var(--line));background:var(--bg);width:100%}button.mei em{font-style:normal;margin-left:auto;background:var(--gobtn);color:var(--gobtnc,#1f2f5c);border-radius:14px;padding:8px 14px;font-size:17px;flex:none}
+.mep{background:var(--paper)}.wk .t{color:#1f2f5c}.lvb{border:2.5px solid var(--inkline)}.lvb>span{width:100%}.mbar{display:block;height:16px;border-radius:9px;border:2px solid var(--inkline);background:var(--bg);overflow:hidden;margin:6px 0 4px}.mbar i{display:block;height:100%;background:var(--gold)}.lvb small{font-size:16px;font-weight:400}.mw{font-size:26px;padding:8px 18px}.mw .h{color:var(--heart)}
+@media(max-width:1000px){.tabs button{padding:12px 14px}}
+@media(min-width:601px) and (max-width:1000px){:root.od .top h1{font-size:23px}:root.od .top p{display:none}:root.od .ranch{font-size:15px;padding:8px 12px}:root.od .top .pony{width:104px;height:104px}:root.od .tabs{flex-wrap:wrap;margin-top:6px}:root.od .tabs .odt{order:-1;width:100%;justify-content:flex-end}}
+.gf{max-width:1100px;margin:0 auto;padding:6px 16px 26px;text-align:center}.gf button{background:none;border:0;color:var(--soft);font-size:14px;font-weight:400;min-height:44px;padding:4px 14px;opacity:.8}
+body:has(.play:not(body)) .gf,body.play .gf{display:none}
+@media(max-width:600px){.meh svg{width:96px}.wk{gap:2px}.wk div{font-size:13px}}
+</style>
+<script>
+/* letter style: remembers the choice on this device */
+{const c=document.getElementById('odC'),r=document.documentElement.classList;let on=false;try{on=DEMO.getItem('odFont')==='1'}catch(e){}
+c.checked=on;r.toggle('od',on);c.addEventListener('change',()=>{r.toggle('od',c.checked);try{DEMO.setItem('odFont',c.checked?'1':'0')}catch(e){}})}
+</script>
+<script>
+{
+const LEVELS={3:["the","my","here","is","one","two","are","you","no","go","so","she","he","we","me","be"],
+5:["to","all","where","what","they","blue","do","was","black","said","yellow","there","three","who","brown","four","has","green","come","down"],
+6:["some","were","by","from","of","every","once","have","out","how","any","old","just","again","put","could","know","give","live","round"],
+9:["does","says","your","why","many","goes","very","been","always","first","other","buy","would","before","which","friend","write","walk","orange","because"],
+10:["full","try","own","done","laugh","light","both","grow","seven","want","people","only","watch","eight","warm","today","purple","about","water","their"],
+14:["gone","half","sure","busy","none","should","above","carry","choose","ninth","enough","touch","thought","rough","build","tough","against","brought","sugar","almost"],
+16:["earth","whose","young","danger","during","except","answer","through","caught","together","instead","though","either","ocean","certain","although","beautiful","separate","usually","opinion"]};
+const LV=Object.keys(LEVELS).map(Number);
+const levelOf={};LV.forEach(l=>LEVELS[l].forEach(w=>levelOf[w]=l));
+const $=id=>document.getElementById(id);
+const probe=document.createElement("i");probe.style.display="none";document.body.appendChild(probe);
+const col=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const SHOE='<svg class="shoe" viewBox="0 0 48 48" aria-label="page made">'+shoeArt()+'</svg>';
+$("coverPony").innerHTML=SCENE({stars:false});document.querySelector('.ranch svg').outerHTML='<svg viewBox="0 0 48 48" aria-hidden="true">'+shoeArt()+'</svg>';
+$("sayWord").innerHTML=SPK;
+
+let pages={};let db=null;let level=9;let cur=null;let heartMode=false;let sortAZ=false;
+try{pages=JSON.parse(DEMO.getItem('demo-note')||"{}")}catch(e){}
+const keepLocal=()=>{try{DEMO.setItem('demo-note',JSON.stringify(pages))}catch(e){}};
+const isDone=w=>{const p=pages[w];return !!(p&&(p.sentence||p.sentInk))};
+
+/* speech: the device voice, starts at once */
+let voice=null;
+const pickVoice=()=>{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voice=vs.find(v=>/samantha|google us|jenny|aria|female/i.test(v.name))||vs[0]||null};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t,rate=.85){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=rate;if(voice)u.voice=voice;speechSynthesis.speak(u);return u}catch(e){return null}}
+
+/* tabs */
+function show(v){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+["make","book","me","grown"].forEach(x=>$("v-"+x).hidden=x!==v);if(v==="me")renderMe();if(v==="book")renderBook();if(v==="grown")renderGrown()}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+$("grownBtn").onclick=()=>{show("grown");scrollTo(0,0)};
+
+/* make view */
+function renderMake(){
+  $("levels").innerHTML=LV.map(l=>{const d=LEVELS[l].filter(isDone).length;return `<button class="chip" data-l="${l}" aria-pressed="${l===level}">Level ${l}<small>${d}/${LEVELS[l].length}</small></button>`}).join("");
+  const ws=LEVELS[level],sets=[];for(let i=0;i<ws.length;i+=level===3?4:5)sets.push(ws.slice(i,i+(level===3?4:5)));
+  $("sets").innerHTML=sets.map((s,i)=>`<div class="set"><h3>Set ${i+1}</h3><div class="words">${s.map(w=>`<button class="w${isDone(w)?" done":""}" data-w="${w}">${w}${isDone(w)?SHOE:""}</button>`).join("")}</div></div>`).join("");
+  $("madeN").textContent=Object.keys(pages).filter(isDone).length;
+  const t=todayCount();$("todayN").textContent=t;$("todayL").textContent=t>=5?"today. Super day!":t>=3?"today. Goal met!":"of 3 today";
+}
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const madeDay=p=>{const t=Date.parse(p.made||p.updated||"");return isNaN(t)?"":ymd(new Date(t))};
+const countOn=day=>Object.values(pages).filter(p=>p&&(p.sentence||p.sentInk)&&madeDay(p)===day).length;
+const todayCount=()=>countOn(ymd(new Date()));
+$("levels").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;level=+b.dataset.l;renderMake();say("Level "+level)};
+$("sets").onclick=e=>{const b=e.target.closest("[data-w]");if(b)openPage(b.dataset.w)};
+
+/* drawing pads */
+const pads={};
+function makePad(id){
+  const box=$(id),c=box.querySelector("canvas"),x=c.getContext("2d");let drawing=false,last=null,dirty=false,bg=null;
+  function size(){const r=box.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);paint()}
+  function paint(){const r=box.getBoundingClientRect();x.clearRect(0,0,r.width,r.height);x.strokeStyle=col("--rule");x.lineWidth=2;
+    for(let y=r.height/3;y<r.height;y+=r.height/3){x.beginPath();x.moveTo(8,y);x.lineTo(r.width-8,y);x.stroke()}
+    if(bg){x.drawImage(bg,0,0,r.width,r.height)}}
+  const pt=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  c.addEventListener("pointerdown",e=>{drawing=true;last=pt(e);c.setPointerCapture(e.pointerId);dot(last)});
+  c.addEventListener("pointermove",e=>{if(!drawing)return;const p=pt(e);x.strokeStyle=col("--ink");x.lineWidth=5;x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(...last);x.lineTo(...p);x.stroke();last=p;dirty=true});
+  const end=()=>{drawing=false};c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end);
+  function dot(p){x.fillStyle=col("--ink");x.beginPath();x.arc(p[0],p[1],2.5,0,7);x.fill();dirty=true}
+  const ro=new ResizeObserver(size);ro.observe(box);
+  return{clear(){bg=null;dirty=false;paint()},
+    load(src){bg=null;dirty=false;if(!src){paint();return}const im=new Image();im.onload=()=>{bg=im;paint()};im.src=src},
+    get dirty(){return dirty},
+    /* ink only, on transparent ground, small enough to save */
+    export(){const r=box.getBoundingClientRect(),W=640,H=Math.round(640*r.height/r.width),o=document.createElement("canvas");o.width=W;o.height=H;const ox=o.getContext("2d");
+      if(bg)ox.drawImage(bg,0,0,W,H);
+      const t=document.createElement("canvas");t.width=c.width;t.height=c.height;const tx=t.getContext("2d");tx.drawImage(c,0,0);
+      const id=tx.getImageData(0,0,t.width,t.height),ink=col("--rule");
+      /* drop the guide lines: keep only dark-enough or light-enough ink pixels away from the rule colour */
+      const rc=document.createElement("canvas").getContext("2d");rc.fillStyle=ink;rc.fillRect(0,0,1,1);const rr=rc.getImageData(0,0,1,1).data;
+      for(let i=0;i<id.data.length;i+=4){const d=Math.abs(id.data[i]-rr[0])+Math.abs(id.data[i+1]-rr[1])+Math.abs(id.data[i+2]-rr[2]);if(d<60)id.data[i+3]=0}
+      tx.putImageData(id,0,0);ox.drawImage(t,0,0,W,H);return o.toDataURL("image/png")}};
+}
+
+/* page */
+function renderLetters(){const p=cur.p,h=new Set(p.heart||[]);
+  $("letters").innerHTML=[...cur.w].map((ch,i)=>`<button data-i="${i}" class="${h.has(i)?"h":""}" aria-label="letter ${ch}">${ch}</button>`).join("")}
+function setMode(group,m){document.querySelectorAll(`[data-${group}]`).forEach(b=>b.setAttribute("aria-pressed",b.dataset[group]===m));
+  if(group==="m1"){$("w-type").hidden=m!=="type";$("w-pen").hidden=m!=="pen";cur.m1=m}else{$("s-type").hidden=m!=="type";$("s-pen").hidden=m!=="pen";cur.m2=m}}
+document.querySelectorAll("[data-m1]").forEach(b=>b.onclick=()=>{setMode("m1",b.dataset.m1);if(b.dataset.m1==="pen")say("Write "+cur.w+" with your finger.")});
+document.querySelectorAll("[data-m2]").forEach(b=>b.onclick=()=>{setMode("m2",b.dataset.m2);if(b.dataset.m2==="pen")say("Write your sentence with your finger.")});
+document.querySelectorAll("[data-clear]").forEach(b=>b.onclick=()=>pads[b.dataset.clear].clear());
+
+function openPage(w){
+  const p=JSON.parse(JSON.stringify(pages[w]||{word:w,level:levelOf[w],heart:[]}));
+  cur={w,p};heartMode=false;$("heartBtn").setAttribute("aria-pressed","false");$("heartTip").hidden=true;
+  renderLetters();$("wordIn").value=p.typedWord||"";renderCheck();
+  $("sentIn").value=p.sentence||"";$("msg1").textContent="";$("msg2").textContent="";
+  $("prompt").textContent=`Use "${w}" in a sentence about you, your family, or the ranch.`;
+  $("delBtn").hidden=!pages[w];
+  $("sheet").hidden=false;document.body.style.overflow="hidden";
+  pads.pad1=pads.pad1||makePad("pad1");pads.pad2=pads.pad2||makePad("pad2");
+  setMode("m1",p.wordInk&&!p.typedWord?"pen":"type");setMode("m2",p.sentInk&&!p.sentence?"pen":"type");
+  requestAnimationFrame(()=>{pads.pad1.load(p.wordInk);pads.pad2.load(p.sentInk)});
+  say(w);$("page").scrollIntoView();
+}
+function closePage(){$("sheet").hidden=true;document.body.style.overflow="";cur=null;try{speechSynthesis.cancel()}catch(e){}}
+$("closeBtn").onclick=closePage;
+$("sheet").addEventListener("keydown",e=>{if(e.key==="Escape")closePage()});
+$("sayWord").onclick=()=>say(cur.w);
+$("letters").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;const i=+b.dataset.i;
+  if(heartMode){const h=new Set(cur.p.heart||[]);h.has(i)?h.delete(i):h.add(i);cur.p.heart=[...h].sort((a,b)=>a-b);renderLetters()}
+  else say(cur.w[i],.8)};
+$("heartBtn").onclick=()=>{heartMode=!heartMode;$("heartBtn").setAttribute("aria-pressed",heartMode);$("heartTip").hidden=!heartMode;
+  if(heartMode)say("Tap the letters you have to learn by heart.")};
+$("spellBtn").onclick=()=>{const w=cur.w,bs=[...$("letters").children];let i=0;try{speechSynthesis.cancel()}catch(e){}
+  const next=()=>{bs.forEach(b=>b.classList.remove("on"));if(i>=w.length){setTimeout(()=>say(w),150);return}
+    bs[i].classList.add("on");const u=say(w[i],.8);const go=()=>{i++;setTimeout(next,120)};if(u){u.onend=go;setTimeout(()=>{if(u.onend){u.onend=null;go()}},1400)}else setTimeout(go,600)};
+  next()};
+
+function renderCheck(){const v=$("wordIn").value.trim().toLowerCase(),w=cur.w;
+  $("check").innerHTML=[...w].map((ch,i)=>{const t=v[i];return t===undefined?`<span></span>`:`<span class="${t===ch?"ok":"no"}">${esc(t)}</span>`}).join("")+(v.length>w.length?`<span class="no">${esc(v.slice(w.length))}</span>`:"");
+  return v===w}
+let spoke=false;
+$("wordIn").oninput=()=>{const ok=renderCheck();const v=$("wordIn").value.trim().toLowerCase();
+  if(ok){$("msg1").textContent="You spelled it! "+cur.w;if(!spoke){say("Yes! "+cur.w.split("").join(", ")+". "+cur.w);spoke=true}}
+  else{spoke=false;const bad=[...v].findIndex((c,i)=>c!==cur.w[i]);$("msg1").textContent=bad>=0?"Check the gold letter. Tap the word letters to hear them.":""}};
+$("hearSent").onclick=()=>{const s=$("sentIn").value.trim();say(s||"Type your sentence first.",.9)};
+
+$("saveBtn").onclick=async()=>{
+  const p=cur.p,w=cur.w,s=$("sentIn").value.trim();
+  if(cur.m1==="type"){p.typedWord=$("wordIn").value.trim().toLowerCase()===w?w:"";}
+  if(pads.pad1.dirty)p.wordInk=pads.pad1.export();
+  p.sentence=s;
+  if(pads.pad2.dirty)p.sentInk=pads.pad2.export();
+  if(!p.sentence&&!p.sentInk){$("msg2").textContent="Add your sentence first.";say("Add your sentence first. You can type it or write it with your finger.");return}
+  if(s&&!new RegExp("\\b"+w+"\\b","i").test(s)&&!p.sentInk){$("msg2").textContent=`Can you put "${w}" in your sentence?`;say("Can you put the word "+w+" in your sentence?");return}
+  const isNew=!isDone(w);p.word=w;p.level=levelOf[w];p.updated=new Date().toISOString();if(!p.made)p.made=p.updated;
+  pages[w]=p;keepLocal();renderMake();if(!$("v-me").hidden)renderMe();
+  $("msg2").innerHTML=`<span class="pop" style="display:inline-block">${SHOE.replace('class="shoe"','width="28" height="28"')}</span> In your notebook!`;
+  {const t=todayCount();say("Great page! "+(s?s:w)+(isNew&&t===3?". That is 3 today. Goal met!":isNew&&t===5?". Five pages today. Super day!":""))}
+  if(db){try{await db.collection("notebook").doc(w).set(p)}catch(e){$("saveNote").textContent="Saved on this tablet only right now."}}
+  setTimeout(()=>{if(cur&&cur.w===w)closePage()},2200);
+};
+$("delBtn").onclick=async()=>{const w=cur.w;delete pages[w];keepLocal();renderMake();if(!$("v-me").hidden)renderMe();closePage();say("This page is blank again.");
+  if(db){try{await db.collection("notebook").doc(w).delete()}catch(e){}}};
+
+/* my notebook */
+function wordHTML(p){const h=new Set(p.heart||[]);return [...p.word].map((c,i)=>h.has(i)?`<span class="h">${esc(c)}</span>`:esc(c)).join("")}
+function sentHTML(p){const s=esc(p.sentence);return s.replace(new RegExp("\\b("+p.word+")\\b","ig"),"<mark>$1</mark>")}
+function renderBook(){
+  const q=$("find").value.trim().toLowerCase();
+  let list=Object.values(pages).filter(p=>p&&LEVELS[p.level]&&isDone(p.word)&&(!q||p.word.includes(q)));
+  list.sort(sortAZ?(a,b)=>a.word.localeCompare(b.word):(a,b)=>(a.level-b.level)||(LEVELS[a.level].indexOf(a.word)-LEVELS[b.level].indexOf(b.word)));
+  $("cards").innerHTML=list.length?list.map(p=>`<article class="card"><div class="cw">${wordHTML(p)}</div><div class="lv">Level ${p.level}</div>
+    ${p.sentence?`<p>${sentHTML(p)}</p>`:""}${p.sentInk&&!p.sentence?`<img alt="My handwritten sentence" src="${p.sentInk.startsWith("data:image/png")?p.sentInk:""}">`:""}
+    <button class="say" data-say="${esc(p.word)}" aria-label="Hear it">${SPK}</button>
+    <button class="btn edit" data-edit="${esc(p.word)}">Change this page</button></article>`).join("")
+    :`<div class="empty">${q?"No page for that word yet.":"Your notebook is empty. Go to Make a page and tap a word to start."}</div>`;
+}
+$("cards").onclick=e=>{const s=e.target.closest("[data-say]"),ed=e.target.closest("[data-edit]");
+  if(s){const p=pages[s.dataset.say];say(p.word+". "+(p.sentence||""))}
+  if(ed)openPage(ed.dataset.edit)};
+$("find").oninput=renderBook;
+$("sortBtn").onclick=()=>{sortAZ=!sortAZ;$("sortBtn").setAttribute("aria-pressed",sortAZ);renderBook()};
+
+const MSTAR='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.800 11 12 1-9 8 3 12.500L20 29 9.500 35.500 12 23 3 15l12-1z" fill="#fffdf4" stroke="#2f62b5" stroke-width="2.600" stroke-linejoin="round"/></svg>';
+/* the child's own page: words made this week, levels, tricky words to practice and what to make next */
+function renderMe(){
+  const done=Object.keys(pages).filter(w=>levelOf[w]&&isDone(w)),n=done.length,day=i=>{const d=new Date();d.setDate(d.getDate()-i);return d},cnt=i=>countOn(ymd(day(i)));
+  const wk=[6,5,4,3,2,1,0].map(cnt),sum=wk.reduce((a,b)=>a+b,0),before=[7,8,9,10,11,12,13].reduce((a,i)=>a+cnt(i),0),W=k=>k+(k===1?" word":" words"),today=wk[6];
+  const time=(sum?`You made pages for ${W(sum)} this week.`:"Make one page today to start your week.")+(before&&sum>before?` That is ${sum-before} more than last week!`:"")+(sum&&today<3?` ${3-today} more today fills your horseshoe.`:today>=3?" You filled today's horseshoe!":"");
+  const lv=LV.map(l=>({l,d:LEVELS[l].filter(isDone).length,n:LEVELS[l].length})).filter(x=>x.d),full=lv.filter(x=>x.d===x.n),part=lv.filter(x=>x.d<x.n);
+  const hard=done.filter(w=>(pages[w].heart||[]).length).sort((a,b)=>String(pages[b].updated||"").localeCompare(String(pages[a].updated||""))).slice(0,8);
+  const at=(part[0]||{l:level}).l,next=[at,...LV].flatMap(l=>LEVELS[l].filter(w=>!isDone(w))).filter((w,i,a)=>a.indexOf(w)===i).slice(0,3);
+  const H=t=>`<button data-hear="${esc(t)}" aria-label="Read aloud">${SPK}</button>`;
+  $("v-me").innerHTML=`<div class="meh">${SCENE({stars:false})}<div><h2>${n?`${W(n)} in your notebook!`:"Your notebook is ready!"}</h2><p>${n?"Every page is a word you can read and use.":"Make your first page to begin."}</p></div></div>
+  <section class="mep"><h3>My week${H("My week. "+time)}</h3><p>${time}</p><div class="wk">${wk.map((k,i)=>`<div class="${k>=3?"f":k?"s":"n"}${i===6?" t":""}"><svg viewBox="0 0 48 48" aria-hidden="true">${shoeArt()}</svg><b>${i===6?"Today":day(6-i).toLocaleDateString("en-US",{weekday:"short"})}</b>${k?W(k):"&nbsp;"}</div>`).join("")}</div></section>
+  <section class="mep"><h3>My levels${H("My levels. "+(lv.length?lv.map(x=>`Level ${x.l}, ${x.d} of ${x.n} words`).join(". "):"Your levels will show up here soon."))}</h3>${lv.length?`<div class="mel">${full.concat(part).map(x=>`<div class="mei${x.d===x.n?" g":" lvb"}">${x.d===x.n?MSTAR+`<span>Level ${x.l} is done!</span>`:`<span>Level ${x.l}<i class="mbar"><i style="width:${100*x.d/x.n}%"></i></i><small>${x.d} of ${x.n} words</small></span>`}</div>`).join("")}</div>`:"<p>Your levels will show up here soon.</p>"}</section>
+  ${hard.length?`<section class="mep"><h3>My tricky words${H("My tricky words. "+hard.join(". "))}</h3><p>The pink letters are the ones to learn by heart. Tap a word to hear it.</p><div class="chips" style="margin:12px 0 0">${hard.map(w=>`<button class="chip mw" data-hear="${esc(w)}">${wordHTML(pages[w])}</button>`).join("")}</div></section>`:""}
+  ${next.length?`<section class="mep"><h3>Words to make next${H("Words to make next. "+next.join(". "))}</h3><div class="mel">${next.map(w=>`<button class="mei" data-make="${w}"><span style="font-size:24px">${w}</span><em>Make it</em></button>`).join("")}</div></section>`:""}`}
+$("v-me").onclick=e=>{const a=e.target.closest("[data-hear]"),b=e.target.closest("[data-make]");if(a)say(a.dataset.hear);else if(b)openPage(b.dataset.make)};
+
+/* grown-ups */
+function renderGrown(){
+  {const d=new Date(),rows=[];for(let i=0;i<7;i++){const k=ymd(d),n=countOn(k);rows.push(`<tr><td>${i===0?"Today":d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}</td><td class="n">${n}${n>=3?" ✓":""}</td></tr>`);d.setDate(d.getDate()-1)}$("dayTable").innerHTML=rows.join("")}
+  $("lvTable").innerHTML=LV.map(l=>{const d=LEVELS[l].filter(isDone).length,n=LEVELS[l].length;return `<tr><td>Level ${l}</td><td><div class="bar"><i style="width:${Math.round(100*d/n)}%"></i></div></td><td class="n">${d} of ${n}</td></tr>`}).join("");
+  const lines=LV.flatMap(l=>LEVELS[l].filter(isDone).map(w=>{const p=pages[w],h=(p.heart||[]).length?` [tricky: ${p.heart.map(i=>w[i]).join("")}]`:"";
+    return `L${l}  ${w}${h}: ${p.sentence||"(handwritten)"}`}));
+  $("report").textContent=lines.length?"My Word Notebook\n\n"+lines.join("\n"):"No pages yet.";
+}
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("report").textContent);$("copyMsg").textContent="Copied."}catch(e){$("copyMsg").textContent="Copy did not work here. Select the text below instead."}};
+
+renderMake();
+
+/* online notebook */
+(async()=>{
+  let ready=false;const t=setTimeout(()=>{if(!ready)$("saveNote").textContent='This is a demo, so nothing is saved.'},10000);
+  try{db=await demoHost.use("db")}catch(e){db=null}
+  if(!db){clearTimeout(t);$("saveNote").textContent='This is a demo, so nothing is saved.';return}
+  db.collection("notebook").onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){ready=true;clearTimeout(t);$("saveNote").textContent=""}
+    const online={};snap.docs.forEach(d=>{const v=d.data();if(v&&typeof v.word==="string"&&levelOf[v.word])online[v.word]=v});
+    /* pages made offline go up once */
+    if(!snap.metadata.fromCache)Object.keys(pages).forEach(w=>{if(!online[w]&&levelOf[w]&&isDone(w)){db.collection("notebook").doc(w).set(pages[w]).catch(()=>{})}else if(online[w])pages[w]=online[w]});
+    else Object.assign(pages,online);
+    keepLocal();renderMake();if(!$("v-book").hidden)renderBook();if(!$("v-grown").hidden)renderGrown();if(!$("v-me").hidden)renderMe();
+  },()=>{clearTimeout(t);$("saveNote").textContent='This is a demo, so nothing is saved.'});
+})();
+}
+</script>
+</body>
+</html>

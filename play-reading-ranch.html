@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snowflake's Reading Ranch</title>
+<meta name="claude:search" content="A pony ranch reading practice game for kids. Short rides practice blends, word endings, short vowels, b and d, sentences, sight words, real or silly words and short stories. Every word can be read aloud, missed words come back, and a grown-ups page has a progress report for a tutor. Like phonics flash cards turned into a trail ride.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.2.5/latin-400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.2.5/latin-700.css" rel="stylesheet">
+<style>
+/* VOICE: warm, calm, one thing at a time; every word can be heard; mistakes get a hint, never a red X.
+   IDEA: a ranch trail of short rides, each ride a fenced paddock with one reading skill.
+   PICTURE: the trail of ride signs, and inside a ride the big word itself, with a green start dot and a pony on the fence track.
+   COLOUR and TYPE: barn red and meadow green, hay gold for horseshoes, white paddocks. Lexend, made for easy reading.
+   LAYOUT: red barn band with pony and today's goal, then the trail grid; a ride fills the screen. */
+:root{--f:Lexend,Verdana,system-ui,sans-serif}
+:root.od{--f:OpenDyslexic,Lexend,Verdana,sans-serif}
+:root.od body{letter-spacing:0;word-spacing:0}
+.odt{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;cursor:pointer}.odt input{width:24px;height:24px;flex:none}
+:root.od .wd,:root.od .bd{letter-spacing:0!important}
+:root.od .hero h1{font-size:clamp(24px,4vw,36px);line-height:1.3}
+:root.od .big{font-size:clamp(38px,9vw,66px);line-height:1.5}:root.od .choice{font-size:clamp(22px,4.6vw,32px)}:root.od .txt .choice{font-size:19px}
+:root.od .vow .choice{font-size:32px}:root.od .ride .bd{font-size:28px!important}:root.od .sent{font-size:clamp(21px,3.6vw,28px)}
+:root.od .ring b{font-size:12px}
+.tabs{flex-wrap:wrap}.tabs .odt{margin-left:auto}
+:root{color-scheme:light dark;
+--bg:light-dark(#eef6ff,#131a26);--barn:light-dark(#c2413b,#8e2b2b);--barn2:light-dark(#9b2f30,#6a1f22);
+--grass:light-dark(#4f9e4a,#2f6b33);--grass2:light-dark(#7cc35f,#3f8a3f);--card:light-dark(#fff,#1f2735);
+--ink:light-dark(#1f2433,#eef1f7);--soft:light-dark(#5a6275,#aeb6c8);--line:light-dark(#d9e2ef,#33405a);
+--gold:light-dark(#f2b705,#f5c542);--go:light-dark(#1f9d55,#4fd38a);--glue:light-dark(#ffe2ec,#5b2740);--glueb:light-dark(#e0306f,#ff7aa8);
+--lit:light-dark(#fff0b3,#5c4a10);--soft2:light-dark(#f4f7fb,#18202d);--wood:light-dark(#9a6a3c,#7a5432)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* touch: no double-tap zoom, no text selection or callout on things that are tapped */
+button,a,label,select,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,label,summary,.pic,.m{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f);overflow-x:clip;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.spk{width:22px;height:22px;flex:none}
+.hero{background:linear-gradient(170deg,var(--barn),var(--barn2));color:#fff;position:relative;overflow:hidden}
+.hin{max-width:1100px;margin:0 auto;padding:20px max(4vw,16px) 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;position:relative;z-index:1}
+.pony{width:120px;height:120px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:0;text-wrap:balance}
+.hero p{margin:6px 0 0;opacity:.92}
+.goal{display:flex;gap:14px;align-items:center}
+.ring{width:86px;height:86px;position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;text-align:center;line-height:1.1}
+.stat{text-align:center;background:rgba(255,255,255,.16);border-radius:16px;padding:8px 12px}.stat b{display:block;font-size:26px;line-height:1}
+.hills{display:block;width:100%;height:56px;margin-top:-6px}
+.startbar{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px);position:relative;z-index:2;margin-top:-34px}
+.go{display:flex;align-items:center;gap:14px;background:var(--gold);color:#3a2a00;font-weight:700;font-size:21px;border-radius:22px;padding:14px 22px;min-height:64px;box-shadow:0 6px 0 #b98a00}
+.nb{display:inline-flex;align-items:center;gap:12px;background:var(--card);color:var(--ink);font-weight:700;font-size:19px;border-radius:22px;padding:12px 20px;min-height:64px;text-decoration:none;border:3px solid var(--glueb);box-shadow:0 6px 0 var(--glueb)}
+.nb svg{width:30px;height:30px}
+.startbar{display:flex;gap:14px;flex-wrap:wrap}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #b98a00}
+.tabs{display:flex;gap:8px;max-width:1100px;margin:22px auto 0;padding:0 max(4vw,16px)}
+.tabs button{padding:10px 18px;border-radius:14px;font-weight:600;min-height:48px;background:var(--card);border:2px solid var(--line)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:18px max(4vw,16px) 70px}
+.view[hidden]{display:none}
+.trail{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.ride{background:var(--card);border-radius:22px;padding:16px;text-align:left;display:grid;gap:10px;border:3px solid var(--line);position:relative;min-height:170px;box-shadow:0 4px 0 var(--line)}
+.ride:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.ride .bd{font-size:34px;font-weight:700;background:var(--soft2);border-radius:14px;padding:10px 14px;letter-spacing:.06em;min-height:72px;display:flex;align-items:center}
+.ride h3{margin:0;font-size:20px;line-height:1.2}.ride small{color:var(--soft);font-size:15px}
+.ride .shoes{position:absolute;top:12px;right:12px;display:flex;gap:2px}
+.ride.next{border-color:var(--gold);box-shadow:0 4px 0 #c99a00}
+.tag{position:absolute;top:-12px;left:16px;background:var(--gold);color:#3a2a00;font-size:14px;font-weight:700;padding:2px 10px;border-radius:10px}
+.glue{background:var(--glue);border-bottom:4px solid var(--glueb);border-radius:10px;padding:0 4px}
+.endhl,.ch.end{background:var(--lit);border-radius:6px;box-shadow:inset 0 -4px 0 var(--gold)}
+.wd{display:inline-flex;align-items:baseline;position:relative;padding-left:max(16px,.32em);letter-spacing:.07em;white-space:nowrap}
+.wd::before{content:"";position:absolute;left:0;top:50%;width:max(9px,.16em);height:max(9px,.16em);transform:translateY(-50%);border-radius:50%;background:var(--go)}
+.ch{border-radius:6px;transition:background .15s}.ch.lit{background:var(--gold);color:#2a1d00}
+.slot{display:inline-block;min-width:.9em;border-bottom:5px solid var(--glueb);text-align:center;color:var(--glueb)}
+/* ride screen */
+.ov{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;overflow:auto}
+.ov[hidden]{display:none}
+.rtop{display:flex;align-items:center;gap:12px;padding:12px max(3vw,12px);background:var(--card);border-bottom:2px solid var(--line)}
+.x{width:52px;height:52px;border-radius:16px;background:var(--soft2);font-size:26px;flex:none}
+.rtop h2{margin:0;font-size:19px;flex:none}
+.track{flex:1;height:44px;position:relative;margin-left:8px}
+.track .rail{position:absolute;left:0;right:30px;top:24px;height:6px;background:var(--wood);border-radius:3px}
+.track i{position:absolute;top:18px;width:6px;height:18px;background:var(--wood);border-radius:2px}
+.track .me{position:absolute;top:0;width:38px;height:38px;transition:left .5s}
+.stage{flex:1;max-width:900px;width:100%;margin:0 auto;padding:22px max(4vw,16px) 30px;display:flex;flex-direction:column;gap:20px}
+.ask{font-size:22px;font-weight:600;display:flex;align-items:center;gap:12px;margin:0}
+.listen{display:inline-flex;align-items:center;gap:10px;background:var(--barn);color:#fff;border-radius:22px;padding:14px 22px;font-weight:700;font-size:20px;min-height:64px;align-self:flex-start}
+.listen .spk{width:30px;height:30px}
+.hear{width:48px;height:48px;border-radius:50%;background:var(--soft2);display:grid;place-items:center;flex:none;color:var(--barn)}
+.big{font-size:clamp(46px,11vw,84px);font-weight:600;text-align:center;line-height:1.2;padding:18px 8px;background:var(--card);border-radius:24px;border:3px solid var(--line)}
+.sent{font-size:clamp(24px,4.4vw,34px);line-height:1.6;background:var(--card);border-radius:24px;padding:18px 22px;border:3px solid var(--line)}
+.blank{display:inline-block;min-width:3.2em;border-bottom:5px solid var(--glueb);text-align:center;color:var(--glueb);font-weight:700}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.choice{background:var(--card);border:3px solid var(--line);border-radius:22px;min-height:96px;font-size:clamp(28px,6vw,40px);font-weight:600;padding:12px;box-shadow:0 5px 0 var(--line);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.choice:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.choice.ok{border-color:var(--go);background:#e3f7ea;background:light-dark(#e3f7ea,#173a26);box-shadow:0 5px 0 var(--go)}
+.choice.no{opacity:.35;transform:none}
+.choice.show{border-color:var(--gold);animation:glow 1s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 0 8px #ffe58a;box-shadow:0 0 0 8px light-dark(#ffe58a,#6b560f)}}
+.vow .choice{flex-direction:column;min-height:120px;font-size:40px;gap:2px}.vow svg{width:52px;height:52px}
+.vow{grid-template-columns:repeat(5,minmax(0,1fr))}
+.vow .choice small{font-size:16px;font-weight:400;color:var(--soft)}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.txt .choice{font-size:21px;min-height:76px;text-align:left;justify-content:flex-start;padding:14px 18px}
+.tip{background:#fff7d6;background:light-dark(#fff7d6,#3a3216);border-radius:18px;padding:14px 18px;display:flex;gap:14px;align-items:center;font-size:19px}
+.tip[hidden]{display:none}.tip svg.bed{width:190px;flex:none}
+.mean{display:flex;gap:16px;align-items:center;background:#e9f7ef;background:light-dark(#e9f7ef,#163327);border-radius:18px;padding:14px 18px;font-size:20px}
+.mean span{font-size:44px}
+.story{font-size:clamp(21px,3.6vw,27px);line-height:1.9;background:var(--card);border-radius:24px;padding:18px 22px;border:3px solid var(--line)}
+.story.small{font-size:18px;line-height:1.7;max-height:34vh;overflow:auto}
+.tw{border-radius:6px;cursor:pointer}.tw:active,.tw.lit{background:var(--lit)}
+.sen.lit{background:var(--lit);border-radius:6px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:12px 20px;font-weight:700;min-height:56px;font-size:19px;display:inline-flex;gap:10px;align-items:center}
+.btn.main{background:var(--go);border-color:var(--go);color:#fff}
+.done{text-align:center;display:grid;gap:16px;justify-items:center}
+.done h2{font-size:clamp(30px,6vw,44px);margin:0;line-height:1.1}
+.shoerow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.shoe{width:34px;height:34px}.ride .shoe{width:22px;height:22px}
+.pop{animation:pop .5s}@keyframes pop{50%{transform:scale(1.4)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:6px 14px;min-height:44px;font-weight:600}
+/* grown-ups */
+.panel{background:var(--card);border-radius:20px;padding:18px 20px;border:2px solid var(--line);margin-bottom:18px}
+.panel h2{margin:0 0 10px;font-size:22px}.panel p{margin:6px 0;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+.bar{height:10px;background:var(--soft2);border-radius:5px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--go)}
+pre{white-space:pre-wrap;background:var(--soft2);border-radius:12px;padding:12px;font:16px/1.6 var(--f);max-height:320px;overflow:auto}
+input[type=range]{width:min(320px,100%);height:44px}
+.brk{position:fixed;inset:0;z-index:20;background:linear-gradient(170deg,var(--grass2),var(--grass));color:#fff;display:grid;place-items:center;text-align:center;padding:24px}
+.brk[hidden]{display:none}.brk h2{font-size:clamp(30px,6vw,48px);margin:0 0 10px;line-height:1.1}.brk p{font-size:24px;margin:0 0 18px}
+.brk b{font-size:64px;display:block;margin-bottom:16px}
+@media(max-width:600px){.hin{grid-template-columns:auto minmax(0,1fr)}.goal{grid-column:1/-1;justify-content:flex-start}.pony{width:84px;height:84px}
+ .vow{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.vow .choice{font-size:28px;padding:6px;min-height:100px}.vow svg{width:36px;height:36px}.vow .choice small{display:none}
+ .startbar{margin-top:-28px}.go{font-size:18px}.rtop h2{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@supports not (color:light-dark(red,blue)){:root{--bg:#eef6ff;--barn:#c2413b;--barn2:#9b2f30;--grass:#4f9e4a;--grass2:#7cc35f;--card:#fff;--ink:#1f2433;--soft:#5a6275;--line:#d9e2ef;--gold:#f2b705;--go:#1f9d55;--glue:#ffe2ec;--glueb:#e0306f;--lit:#fff0b3;--soft2:#f4f7fb;--wood:#9a6a3c}}
+</style>
+</head>
+<body>
+<div class="demobar"><a href="snowflake-learning-games.html">Back to the case study</a><span>Demo with made-up progress. Nothing you do here is saved.</span></div>
+<style>.demobar{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;align-items:center;background:#1f2f5c;color:#fffdf4;font:500 15px/1.4 Lexend,Verdana,sans-serif;padding:6px 16px}.demobar a{color:#fffdf4;text-underline-offset:4px;min-height:32px;display:inline-flex;align-items:center}</style>
+<script>
+/* demo storage: lives in memory only, filled with sample progress */
+const DEMO={d:{},getItem(k){return k in this.d?this.d[k]:null},setItem(k,v){this.d[k]=String(v)},removeItem(k){delete this.d[k]}},demoHost={use:async()=>null};
+{
+const dAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return d},dKey=n=>{const d=dAgo(n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const R=(ride,n,first,secs,missed)=>({ride,at:0,n,first,secs,missed:missed||[]}),dy=(n,r)=>[dKey(n),{date:dKey(n),secs:r.reduce((a,x)=>a+x.secs,0),shoes:r.reduce((a,x)=>a+x.first,0),rides:r}];
+DEMO.setItem('demo-read',JSON.stringify({days:Object.fromEntries([dy(5,[R('blend',8,7,170),R('ends',8,5,180,['tent','mist'])]),dy(3,[R('vowel',8,7,320)]),dy(1,[R('hfw',8,8,150),R('sent',8,7,190)]),dy(0,[R('bd',8,6,150,['big'])])]),miss:{tent:1,mist:1,big:1,flag:1},got:{flag:2},rate:.9}));}
+</script>
+
+<header class="hero">
+  <div class="hin">
+    <span id="heroPony"></span>
+    <div><h1>Snowflake's Reading Ranch</h1><p>Short rides. Tap the speaker to hear.</p></div>
+    <div class="goal">
+      <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--sky)" stroke-width="4"/><circle id="ringArc" cx="18" cy="18" r="15" fill="none" stroke="var(--barn)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100"/></svg><b id="ringTxt">0 of 5<br>min</b></div>
+      <div class="stat"><b id="shoesToday">0</b>shoes today</div>
+      <div class="stat"><b id="streak">0</b>day streak</div>
+    </div>
+  </div>
+  <svg class="hills" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 22C130 6 260 10 400 20s260 14 420 2 260-12 400 2V60H-10z" fill="var(--bg)" stroke="var(--inkline)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+</header>
+<div class="startbar"><button class="go" id="goBtn"><svg class="spk" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="goTxt">Start today's ride</span></button><a class="nb" href="play-word-notebook.html"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M4 6c7-2 14-1 20 4v26c-6-5-13-6-20-4z" fill="var(--glue)" stroke="var(--glueb)" stroke-width="2.5"/><path d="M44 6c-7-2-14-1-20 4v26c6-5 13-6 20-4z" fill="var(--card)" stroke="var(--glueb)" stroke-width="2.5"/></svg>My Word Notebook</a></div>
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-v="trail">Trail</button>
+  <button role="tab" aria-selected="false" data-v="me">My progress</button>
+  <label class="odt" ><input type="checkbox" id="odC">OpenDyslexic letters</label>
+</nav>
+<main>
+  <section class="view" id="v-trail"><div class="trail" id="trail"></div></section>
+  <section class="view" id="v-me" hidden></section>
+  <section class="view" id="v-grown" hidden>
+    <div class="panel"><h2>This week</h2><p id="weekLine"></p>
+      <table><thead><tr><th>Ride</th><th>Skill</th><th class="n">Rides</th><th>First try right</th></tr></thead><tbody id="rideTable"></tbody></table></div>
+    <div class="panel"><h2>Words to practice</h2><p>Words missed most. Tap to hear. These come back more often in rides, and drop off this list after being right on the first try twice.</p><div class="chips" id="missChips"></div></div>
+    <div class="panel"><h2>Report for the tutor</h2><p>Last 7 days, ready to paste into a message.</p>
+      <div class="row"><button class="btn" id="copyBtn">Copy report</button><span id="copyMsg" style="align-self:center"></span></div><pre id="report"></pre></div>
+    <div class="panel"><h2>Voice speed</h2><p>How fast the ranch reads aloud.</p><input type="range" id="rate" min="0.6" max="1.1" step="0.05" aria-label="Voice speed"> <button class="btn" id="testVoice">Test</button>
+      <p id="saveNote"></p></div>
+  </section>
+</main>
+<footer class="gf"><button id="grownBtn">For grown-ups</button></footer>
+
+<div class="ov" id="ov" hidden>
+  <div class="rtop"><button class="x" id="closeRide" aria-label="Back to the trail">&#x2190;</button><h2 id="rName"></h2><div class="track" id="track"></div></div>
+  <div class="stage" id="stage"></div>
+</div>
+<div class="brk" id="brk" hidden><div><span id="brkPony"></span><b id="brkN">20</b><h2>Pony break!</h2><p id="brkTxt"></p><button class="btn" id="brkDone">I did it!</button></div></div>
+
+<style>
+/* hand-inked look: cream paper, crayon-blue line, pink, butter yellow and brick red */
+:root{--inkline:light-dark(#2f62b5,#9dbcf3);--coat:light-dark(#fffdf4,#24325c);--mark:light-dark(#c4452f,#ff9c86);--shoe:light-dark(#f6d565,#8a6d1c);--star:light-dark(#f6d565,#8a6d1c);--card:light-dark(#fffdf4,#1d2848);--bg:light-dark(#fbf6e3,#131b33);--ink:light-dark(#1f2f5c,#f8f1dc);--line:light-dark(#2f62b5,#9dbcf3);--barn:light-dark(#c4452f,#a5402e);--barn2:light-dark(#c4452f,#a5402e);--soft:light-dark(#4b5a84,#c3cdea);--gold:light-dark(#f6d565,#f6d565);--wood:light-dark(#2f62b5,#9dbcf3);--soft2:light-dark(#f6eed2,#26335c);--glue:light-dark(#fbdbe4,#5b2c4a);--glueb:light-dark(#c63f6c,#ff9db9);--lit:light-dark(#f9dc7a,#5c4a10);--sky:light-dark(#bcd4f6,#22345f)}
+@supports not (color:light-dark(red,blue)){:root{--inkline:#2f62b5;--coat:#fffdf4;--mark:#c4452f;--shoe:#f6d565;--star:#f6d565;--card:#fffdf4;--bg:#fbf6e3;--ink:#1f2f5c;--line:#2f62b5;--barn:#c4452f;--barn2:#c4452f;--soft:#4b5a84;--gold:#f6d565;--wood:#2f62b5;--soft2:#f6eed2;--glue:#fbdbe4;--glueb:#c63f6c;--lit:#f9dc7a;--sky:#bcd4f6}}
+
+.hero{background:var(--sky);color:var(--ink)}.hero .pony{width:210px;height:auto;margin-bottom:-14px}
+.stat{background:var(--card);border:2.5px solid var(--inkline);border-radius:26px 14px 24px 16px/16px 24px 14px 26px}.ring{background:var(--card);border-radius:50%}
+.hills{height:44px;margin-top:-10px}
+.go,.nb{border:2.5px solid var(--inkline);box-shadow:0 5px 0 var(--inkline);border-radius:26px 14px 24px 16px/16px 24px 14px 26px}.go{color:#1f2f5c}.go:active{box-shadow:0 2px 0 var(--inkline)}
+.tabs button,.btn,.chip{border-color:var(--inkline)}
+.ride,.choice,.big,.sent,.story,.panel{border:2.5px solid var(--inkline);border-radius:26px 14px 24px 16px/16px 24px 14px 26px}.ride .bd{border-radius:26px 14px 24px 16px/16px 24px 14px 26px}
+.ride.next{border-color:var(--inkline);background:#fbeab0;color:#1f2f5c;box-shadow:0 4px 0 var(--inkline)}.ride.next small{color:#3b4a75}.ride.next .bd{background:#fffdf4;color:#1f2f5c}
+.ride.next{color-scheme:light}:root.od .ride .bd{font-size:23px!important;padding:10px}
+.tag{background:var(--barn);color:#fff}.rtop{border-bottom:2.5px solid var(--inkline)}.x{border:2.5px solid var(--inkline)}
+.track .me{width:50px;height:44px}.track .rail{height:4px;top:34px}.track i{top:28px;height:14px;width:4px}
+.shoe{width:40px;height:40px}.ride .shoe{width:26px;height:26px}
+.brk{background:#f3a9bd;color:#1f2f5c}.brk .pony,.done .pony{width:min(280px,70vw);height:auto}.brk .btn{color:var(--ink)}
+:root[data-theme=dark] .brk{background:#5b2c4a;color:#f8f1dc}
+@media(min-width:601px) and (max-width:1000px){.hin{grid-template-columns:auto minmax(0,1fr);column-gap:22px}.goal{grid-column:2;grid-row:2;padding-bottom:10px}.hero .pony{width:230px}.hin>span{grid-row:1/3}.hin>div:nth-child(2){align-self:end}}
+@media(max-width:600px){.hero .pony{width:120px}}
+</style>
+<script>
+/* hand-inked art, all original: pony, stars, horseshoe. viewBox of the pony is 0 0 320 280 */
+const INK='var(--inkline)';
+const STAR=(x,y,r,rot=0,fill='none',w=2.6)=>{let d='';const k=[1,.94,1.07,.97,1.04];for(let i=0;i<10;i++){const a=(rot-90+i*36)*Math.PI/180,q=i%2?r*.45:r*k[i/2];d+=(i?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="${fill}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`};
+const FLAKE=(x,y,r,c=INK,w=2.4)=>{let d='';for(let i=0;i<3;i++){const a=(12+i*60)*Math.PI/180,q=r*(1-i*.07);d+=`M${(x-q*Math.cos(a)).toFixed(1)} ${(y-q*Math.sin(a)).toFixed(1)}L${(x+q*Math.cos(a)).toFixed(1)} ${(y+q*Math.sin(a)).toFixed(1)}`}return `<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`};
+/* short brush strokes that follow the crest of the neck and the tail */
+const HAIR=(P,len,n,side,lean)=>{let d='';const at=t=>{const s=t*(P.length-1),i=Math.min(Math.floor(s),P.length-2),f=s-i;return [P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f]};
+ for(let i=0;i<n;i++){const t=i/(n-1),[x,y]=at(t),[a,b]=at(Math.min(1,t+.02)),[c,e]=at(Math.max(0,t-.02)),L=Math.hypot(a-c,b-e)||1,nx=side*-(b-e)/L,ny=side*(a-c)/L,l=len*(.82+.3*((i*37%11)/11)),lx=(a-c)/L*lean,ly=(b-e)/L*lean;
+ d+=`M${x.toFixed(1)} ${y.toFixed(1)}q${(nx*l*.55+lx*2).toFixed(1)} ${(ny*l*.55+ly*2).toFixed(1)} ${(nx*l+lx*l*.7).toFixed(1)} ${(ny*l+ly*l*.7).toFixed(1)}`}return d};
+const CREST=[[231,42],[220,49],[210,61],[202,75],[194,89],[183,100]];
+function ponyArt(o={}){const m=o.mane||'#f3a9bd',w=o.wear||{},line=(d,s=4)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const BODY='M224 45C232 41 242 43 249 50C256 60 261 71 267 83C273 92 283 99 283 108C282 117 273 120 266 117C258 116 252 109 246 104C240 107 234 107 230 108C228 122 231 136 232 150C234 160 231 167 228 173C240 177 254 183 264 192C268 197 266 204 262 210L244 232C246 238 242 246 235 249L223 244C224 237 229 231 235 228L247 206C234 204 218 202 205 196C196 193 192 189 189 186C168 193 146 192 126 185C124 197 117 207 105 216C103 226 106 238 109 249L114 262L89 263L90 250C87 239 84 228 84 218C79 212 81 204 84 197C71 186 60 170 60 150C60 132 71 116 88 110C106 104 126 113 146 112C162 111 174 107 183 100C194 90 199 78 206 66C211 57 216 50 224 45Z';
+return `<g class="ink">
+<path d="M66 128C52 116 38 120 31 134C24 150 32 164 26 180C22 191 16 197 12 202C26 203 39 196 44 182C49 168 44 156 50 146C54 139 60 138 63 136Z" fill="${m}"/>
+<path d="M66 128C52 116 38 120 31 134C24 150 32 164 26 180C22 191 16 197 12 202M63 137C53 142 50 152 50 164C50 182 40 197 24 203M55 130C41 134 40 148 40 162C40 178 32 192 19 202M49 124C36 128 35 142 37 156" fill="none" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+<g fill="var(--coat)" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M80 194C74 206 64 214 60 224C58 236 53 246 47 256L69 261C71 250 76 240 79 228C84 220 92 214 98 206Z"/><path d="M203 192C203 206 204 214 203 224C203 236 201 246 200 260L223 261C221 248 219 238 219 226C220 214 222 208 223 200Z"/></g>
+<path d="${BODY}" fill="var(--coat)" stroke="${INK}" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+${line('M126 185C131 172 130 158 124 147',3.4)}${line('M228 173C221 170 215 165 212 158',3.4)}
+<path d="M89 253L112 252L115 263L88 263ZM226 235L240 242L235 249L222 244ZM201 251L222 252L223 261L200 260ZM50 250L71 254L69 261L46 256Z" fill="${INK}"/>
+${FLAKE(84,136,8,'var(--mark)')}${FLAKE(104,162,6.5,'var(--mark)')}${FLAKE(76,166,5,'var(--mark)')}${FLAKE(110,130,5.500,'var(--mark)')}
+${w.blanket?`<path d="M124 109C140 116 160 113 177 104C180 122 184 140 188 156C168 166 142 166 122 158C125 142 126 126 124 109Z" fill="#7a5fc0" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/><path d="M123 150C143 158 167 157 187 148" fill="none" stroke="#f6d565" stroke-width="5"/>${STAR(153,132,13,6,'#fff6cf',2.4)}`:''}
+<path d="M224 36C209 34 194 46 187 60C181 74 171 82 164 90L184 101C194 90 199 78 206 66C211 57 218 50 227 46Z" fill="${m}"/>
+<path d="${HAIR(CREST,21,15,1,.35)}" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+<path d="M229 45C224 34 226 22 233 12C241 21 244 33 241 45Z" fill="var(--coat)" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>${line('M233 24C231 31 232 37 234 41',2.4)}
+<path d="M238 44C246 46 252 52 253 61C247 58 243 60 240 64C239 57 236 51 231 47Z" fill="${m}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="248" cy="74" rx="4.2" ry="5.2" fill="${INK}"/>${line('M241 66C245 63 250 63 253 65',2.4)}<circle cx="249.500" cy="72" r="1.500" fill="#fff"/>
+${line('M274 103C276 104 276 107 274 108',2.8)}${line('M268 113C264 113 261 111 259 109',2.6)}<circle cx="250" cy="93" r="5.500" fill="#ee9db3" opacity=".75"/>
+${w.flowers?[[214,118,'#ee8fa9'],[219,131,'#f6d565'],[225,144,'#fffdf2'],[230,157,'#9db8ea']].map(([x,y,c])=>`<g transform="translate(${x} ${y})" fill="${c}" stroke="${INK}" stroke-width="1.8">${[0,72,144,216,288].map(a=>`<circle cx="${(6*Math.sin(a*Math.PI/180)).toFixed(1)}" cy="${(-6*Math.cos(a*Math.PI/180)).toFixed(1)}" r="4.6"/>`).join('')}<circle r="3.6" fill="#c4452f"/></g>`).join(''):''}
+${o.bow?`<g transform="translate(217 56) rotate(-28)" fill="#d8473a" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"><path d="M0 0L-16 -11L-15 11ZM0 0L16 -11L15 11Z"/><circle r="5"/></g>`:''}
+${w.hat?`<g transform="translate(236 38) rotate(14)" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M-17 0C-18 -20 -13 -31 -6 -29C-2 -24 3 -24 7 -29C14 -31 18 -20 18 0Z" fill="#c98a52"/><path d="M-17 -8C-6 -4 8 -4 18 -8L18 0L-17 0Z" fill="#d8473a"/><path d="M-36 -5C-18 7 20 7 38 -6C34 8 18 11 0 11C-18 11 -32 8 -36 -5Z" fill="#c98a52"/></g>`:''}</g>`}
+/* starry horseshoe, 0 0 48 48 */
+const shoeArt=(f='var(--shoe)',s=2.6)=>`<path d="M9 7C5 17 4 28 11 36C18 44 30 44 37 36C44 28 43 17 39 7L30 8C33 17 33 25 29 30C26 33 22 33 19 30C15 25 15 17 18 8Z" fill="${f}" stroke="var(--inkline)" stroke-width="${s}" stroke-linejoin="round"/>${[[12.500,20],[24,36.500],[35.500,20]].map(([x,y])=>STAR(x,y,3.900,0,'var(--card)',1.4)).join('')}${[[13,12],[35,12],[15.500,29],[32.500,29]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.300" fill="var(--inkline)"/>`).join('')}`;
+/* crayon edge: a little wobble and grain. One hidden copy per page */
+const CRAYON='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="crayon" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.500" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="1" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 4.250" result="g"/><feComposite in="d" in2="g" operator="in"/></filter></svg>';
+
+const SCENE=(o={},cls='pony')=>`<svg class="${cls}" viewBox="0 0 330 290" role="img" aria-label="Snowflake the pony">${o.defs||''}<g ${o.plain?'':'filter="url(#crayon)"'}><g transform="translate(6 8)">${ponyArt(o)}</g>${o.stars===false?'':STAR(112,56,21,8,'var(--star)',3.2)+STAR(302,176,14,-10,'none',2.8)+STAR(52,66,10,14,'none',2.4)+FLAKE(162,40,8,'var(--mark)',3)+FLAKE(300,44,7,'var(--mark)',3)+FLAKE(292,236,8,'var(--mark)',3)+STAR(160,246,12,4,'var(--star)',2.6)}</g></svg>`;
+document.body.insertAdjacentHTML('afterbegin',CRAYON);
+</script>
+<style>
+:root{--hear:var(--soft2);--now:#fbeab0;--gobtn:var(--gold)}
+/* the child's own progress page: no percentages, no scores, only what is going well, what to practice and time spent */
+.meh{display:flex;gap:18px;align-items:center;padding:16px 0 6px}.meh svg{width:150px;height:auto;flex:none;margin:0!important}.hs{flex:none}.meh h2{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.15}.meh p{margin:6px 0 0;font-size:20px}
+.mep{background:var(--card);border:2.5px solid var(--inkline,var(--line));border-radius:26px 14px 24px 16px/16px 24px 14px 26px;padding:16px 20px 20px;margin-top:16px}
+.mep h3{margin:0;font-size:24px;display:flex;align-items:center;gap:10px}.mep h3 button{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none;margin-left:auto;background:var(--hear);color:var(--hearc,inherit)}.mep h3 button svg{width:26px;height:26px}
+.mep>p{margin:6px 0 0;font-size:19px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:14px;text-align:center}
+.wk div{padding:8px 2px;border-radius:14px;font-size:16px;line-height:1.3}.wk .t{background:var(--now)}.wk svg{width:min(52px,100%);height:auto;display:block;margin:0 auto 4px}.wk .n svg{opacity:.22}.wk .s svg{opacity:.62}.wk b{display:block;font-weight:600}
+.mel{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.mei{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:600;line-height:1.3;padding:12px 14px;border-radius:18px 12px 16px 10px;min-height:68px;text-align:left}
+.mei.g{background:var(--now);color:#1f2f5c}.mei.g svg{width:36px;height:36px;flex:none}
+button.mei{border:2.5px solid var(--inkline,var(--line));background:var(--bg);width:100%}button.mei em{font-style:normal;margin-left:auto;background:var(--gobtn);color:var(--gobtnc,#1f2f5c);border-radius:14px;padding:8px 14px;font-size:17px;flex:none}
+.gf{max-width:1100px;margin:0 auto;padding:6px 16px 26px;text-align:center}.gf button{background:none;border:0;color:var(--soft);font-size:14px;font-weight:400;min-height:44px;padding:4px 14px;opacity:.8}
+body:has(.play:not(body)) .gf,body.play .gf{display:none}
+@media(max-width:600px){.meh svg{width:96px}.wk{gap:2px}.wk div{font-size:13px}}
+</style>
+<script>
+/* pieces of the child's progress page that every game shares */
+const HEARI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const MSTAR='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.800 11 12 1-9 8 3 12.500L20 29 9.500 35.500 12 23 3 15l12-1z" fill="#fffdf4" stroke="#2f62b5" stroke-width="2.600" stroke-linejoin="round"/></svg>';
+/* days: 14 minute counts, oldest first, the last one today */
+function mePage(o){const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),wk=o.days.slice(7),sum=a=>a.reduce((x,y)=>x+y,0),t=sum(wk),b=sum(o.days.slice(0,7)),met=wk.filter(m=>m>=o.goal).length,today=wk[6],mins=n=>n+(n===1?' minute':' minutes');
+ const head=!t?'A new week to ride!':met>=5?'What a week!':today>=o.goal?'You did it today!':'You are getting stronger!';
+ const time=(t?`You practiced ${mins(t)} this week.`:`Play a little today to fill your first ${o.thing}.`)+(b&&t>b?` That is ${t-b} more than last week!`:'')+(today<o.goal&&t?` ${mins(o.goal-today)} more fills today's ${o.thing}.`:'');
+ const good=o.good.length?'':o.goodNone,H=(i,txt)=>`<button data-hear="${e(txt)}" aria-label="Read aloud">${HEARI}</button>`;
+ return `<div class="meh">${o.art}<div><h2>${head}</h2><p>${o.count}</p></div></div>
+ <section class="mep"><h3>My practice time${H(0,'My practice time. '+time)}</h3><p>${time}</p><div class="wk">${wk.map((m,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return `<div class="${m>=o.goal?'f':m?'s':'n'}${i===6?' t':''}">${o.icon}<b>${i===6?'Today':d.toLocaleDateString('en-US',{weekday:'short'})}</b>${m?m+' min':'&nbsp;'}</div>`}).join('')}</div></section>
+ <section class="mep"><h3>I am strong at${H(1,'I am strong at. '+(good||o.good.join('. ')))}</h3>${good?`<p>${good}</p>`:`<div class="mel">${o.good.map(g=>`<div class="mei g">${MSTAR}<span>${e(g)}</span></div>`).join('')}</div>`}</section>
+ <section class="mep"><h3>${o.work.some(w=>!w.fresh)?'I am working on':'Something new to try'}${H(2,'I am working on. '+o.work.map(w=>w.t).join('. '))}</h3><p>Practice makes these stronger.</p><div class="mel">${o.work.map(w=>`<button class="mei" ${w.attr}><span>${e(w.t)}</span><em>${w.fresh?'Try it':'Practice'}</em></button>`).join('')}</div>${o.extra||''}</section>`}
+</script>
+<script>
+/* letter style: remembers the choice on this device */
+{const c=document.getElementById('odC'),r=document.documentElement.classList;let on=false;try{on=DEMO.getItem('odFont')==='1'}catch(e){}
+c.checked=on;r.toggle('od',on);c.addEventListener('change',()=>{r.toggle('od',c.checked);try{DEMO.setItem('odFont',c.checked?'1':'0')}catch(e){}})}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const dstr=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>dstr(new Date());
+const SPK='<svg class="spk" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const SHOE='<svg class="shoe" viewBox="0 0 48 48" aria-hidden="true">'+shoeArt()+'</svg>';
+$("heroPony").innerHTML=SCENE();$("brkPony").innerHTML=SCENE({mane:'#f6d565'});
+const PONYHEAD=SCENE({plain:1,stars:false},'me').replace('<svg ','<svg id="me" ');
+
+/* ---------- word lists, ---------- */
+const BLENDS=[["slip","lip","sip"],["sled","led","fled"],["slug","lug","plug"],["glad","lad","bad"],["glow","low","grow"],["drip","rip","dip"],["dress","mess","press"],["drag","rag","brag"],["drum","dumb","gum"],["brick","kick","trick"],["bring","ring","brim"],["brush","rush","blush"],["bread","red","bed"],["grab","rag","grub"],["grin","green","grim"],["frog","fog","from"],["flag","lag","flat"],["clap","lap","cap"],["plum","lump","plump"],["black","back","lack"],["crab","cab","scab"],["trap","tap","tramp"],["snake","snack","make"],["smell","sell","spell"],["glass","gas","grass"],["blow","bow","below"],["flip","lip","slip"],["crib","rib","crab"]];
+const ENDS=[["lost","lot","slot"],["fist","fits","fish"],["duck","dunk","dock"],["ring","rain","rang"],["dress","desk","press"],["happen","happy","hatpin"],["every","very","ever"],["stop","spot","pots"],["bump","bun","bunk"],["went","wet","west"],["hand","had","hang"],["mist","miss","mint"],["desk","deck","dusk"],["jump","junk","jug"],["tent","ten","test"],["best","bet","bent"],["wink","wing","win"],["past","pat","pant"],["felt","flat","left"],["melt","met","mint"],["sink","sing","sick"],["camp","cap","cast"]];
+const VOW=[["fill","Fill the cup with milk."],["fell","He fell down."],["pet","My cat is a pet."],["pit","A peach has a pit."],["bell","Ring the bell."],["bill","A duck has a bill."],["shell","I found a shell."],["sit","Sit down, please."],["set","Set the table."],["pen","Write with a pen."],["pin","A pin is sharp."],["ten","I have ten toes."],["tin","A tin can."],["big","A big horse."],["beg","The dog can beg."],["hot","The sun is hot."],["hat","Put on your hat."],["pot","Soup is in the pot."],["top","Spin the top."],["tap","Tap the drum."],["mop","Mop the floor."],["map","Look at the map."],["rug","Sit on the rug."],["rag","Wipe it with a rag."],["bug","A bug is on the leaf."],["bag","Put it in the bag."],["spot","The dog has a spot."],["stick","Pick up the stick."],["sled","Ride the sled."]];
+const VPIC={a:['apple','<svg viewBox="0 0 40 40"><path d="M20 12c-6-4-14 0-14 9 0 9 7 15 10 15 2 0 3-1 4-1s2 1 4 1c3 0 10-6 10-15 0-9-8-13-14-9z" fill="#e5484d"/><path d="M20 12c0-4 1-6 3-8" stroke="#7a4b2a" stroke-width="2" fill="none"/><path d="M22 8c4-3 8-2 9 0-3 3-7 3-9 0z" fill="#4f9e4a"/></svg>'],
+ e:['egg','<svg viewBox="0 0 40 40"><ellipse cx="20" cy="22" rx="11" ry="14" fill="#fff8ec" stroke="#c9a874" stroke-width="2"/></svg>'],
+ i:['igloo','<svg viewBox="0 0 40 40"><path d="M4 32a16 16 0 0 1 32 0z" fill="#e8f4ff" stroke="#6b9ccf" stroke-width="2"/><path d="M15 32a5 5 0 0 1 10 0" fill="#6b9ccf"/><path d="M8 24h24M13 18h14" stroke="#6b9ccf" stroke-width="1.5"/></svg>'],
+ o:['octopus','<svg viewBox="0 0 40 40"><path d="M8 34c3-2 3-6 4-10M15 36c1-3 1-7 2-11M25 36c-1-3-1-7-2-11M32 34c-3-2-3-6-4-10" stroke="#9b59d0" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="16" rx="11" ry="11" fill="#9b59d0"/><circle cx="16" cy="16" r="2" fill="#fff"/><circle cx="24" cy="16" r="2" fill="#fff"/></svg>'],
+ u:['umbrella','<svg viewBox="0 0 40 40"><path d="M4 20a16 16 0 0 1 32 0z" fill="#3b82d6"/><path d="M20 20v12a3 3 0 0 1-6 0" stroke="#5a6275" stroke-width="2.5" fill="none"/></svg>']};
+const BD=["bed","dad","bad","dig","big","dog","bug","dug","bud","kid","bib","rib","tub","dot","bat","bell","doll","drum","bread","crab","sled","grab","drip","brick","duck","bike","desk","band"];
+const BEDSVG='<svg class="bed" viewBox="0 0 200 110" aria-label="The word bed drawn as a bed: b is the headboard, d is the footboard"><rect x="40" y="66" width="120" height="26" rx="6" fill="var(--glue)"/><path d="M40 14v84M160 14v84" stroke="var(--glueb)" stroke-width="7" stroke-linecap="round"/><circle cx="58" cy="76" r="18" fill="none" stroke="var(--glueb)" stroke-width="7"/><circle cx="142" cy="76" r="18" fill="none" stroke="var(--glueb)" stroke-width="7"/><text x="100" y="86" text-anchor="middle" font-size="30" font-weight="700" fill="currentColor">e</text><text x="40" y="10" text-anchor="middle" font-size="12" fill="currentColor">b</text><text x="160" y="10" text-anchor="middle" font-size="12" fill="currentColor">d</text></svg>';
+const SENT=[["The ___ is up in the sky at night.","moon","moan","main"],["Snowflake eats a bowl of ___.","oats","boots","beats"],["Take your coat. It is going to ___.","rain","road","rail"],["The pony likes to eat ___.","hay","how","high"],["The dog dug in the ___.","soil","sail","seal"],["Turn on the ___ so we can see.","light","lit","late"],["I have ___ crayons.","eight","night","weigh"],["We play at the ___ after school.","park","pork","perk"],["Eat your cake with a ___.","fork","farm","fern"],["The ___ sings in the tree.","bird","bud","board"],["The baby had milk, then a big ___.","burp","bump","bark"],["Snowflake lives on a ___.","farm","form","firm"],["She has a pink ___ on.","shirt","short","start"],["The dog will ___ at the cat.","bark","burn","perk"],["Please ___ the soup.","stir","star","store"],["The pony ate the ___ in the field.","corn","cart","curl"],["It is my ___ time on a horse!","first","fast","frost"],["Please ___ my cup with milk.","fill","feel","fell"],["I ___ happy when I ride.","feel","fill","fall"],["A boat can ___ on the water.","float","flat","fleet"],["The ___ was so loud!","noise","nose","nice"],["Can you ___ with me?","play","ploy","plow"],["We ___ for the bus.","wait","wet","wheat"],["A ___ ran off with the cheese.","mouse","moose","mess"],["At ___ I go to bed.","night","net","neat"],["Mom made an apple ___.","pie","pay","pea"],["My dress is ___.","blue","blow","bow"],["Snowflake has a long ___.","tail","tall","toll"]];
+const HFW=[["does","dose","goes"],["says","stays","saws"],["your","you","our"],["why","who","way"],["many","may","money"],["goes","gets","does"],["very","every","vary"],["been","bean","bend"],["always","away","alley"],["first","fist","frost"],["other","mother","otter"],["buy","boy","bay"],["would","could","world"],["before","become","bored"],["which","witch","watch"],["friend","fried","find"],["write","white","wrote"],["walk","wall","talk"],["orange","organ","range"],["because","became","become"],["said","sad","sand"],["they","then","them"],["where","were","there"],["could","cloud","cold"],["every","very","even"]];
+const REAL=[["crab","a sea animal with claws","🦀"],["raft","a flat boat made of logs","🪵"],["slug","like a snail with no shell","🐌"],["sled","you ride it down a snowy hill","🛷"],["float","to stay on top of the water","🛟"],["jet","a very fast plane","✈️"],["drum","you tap it to make music","🥁"],["plum","a small purple fruit","🟣"],["frog","a green animal that hops","🐸"],["cliff","a high wall of rock","⛰️"],["flag","cloth with colors on a pole","🚩"],["brick","a block to build a wall","🧱"],["grin","a big smile","😁"],["trot","how a pony runs slowly","🐴"],["crib","a bed for a baby","🛏️"],["stump","what is left of a cut tree","🪵"],["skunk","a black and white animal that smells","🦨"],["glove","you wear it on your hand","🧤"]];
+const SILLY=["glim","drob","plen","brup","frap","clom","trib","slen","grop","blim","stog","dreb","flug","crint","smop","glast"];
+const STORIES=[
+ {t:"The Sled",x:"Glen has a red sled. He drags it up the hill. The snow is cold and white. Glen slips, then he grins. Down the hill he glides, fast and free!",
+  q:[["What is the story mainly about?","Glen rides his sled down a hill.","Glen eats his lunch.","Glen swims in a pond."],["What color is the sled?","red","blue","green"]]},
+ {t:"Brin and the Crab",x:"Brin went to the beach with her dad. She saw a crab in the sand. The crab had two big claws. It ran from side to side. Brin did not grab it. She let it go back to the sea.",
+  q:[["What is the story mainly about?","Brin finds a crab at the beach.","Brin bakes bread with her dad.","Brin plays with a ball."],["What did Brin do with the crab?","She let it go back to the sea.","She took it home.","She gave it to a dog."]]},
+ {t:"The Raft",x:"Fran and Brad made a raft. A raft is a flat boat made of logs. They tied the logs with rope. They set the raft on the pond. It did not sink. It floated! They clapped and cheered.",
+  q:[["What is the story mainly about?","Fran and Brad make a raft that floats.","Fran and Brad fly a jet.","Fran and Brad plant a tree."],["What is a raft?","a flat boat made of logs","a kind of plane","a kind of drink"]]},
+ {t:"Snowflake's Day",x:"Snowflake is a pony. She lives on a farm. Every morning she eats oats and hay. Then she trots in the green grass. At night she sleeps in the barn. She is always glad to see her friend.",
+  q:[["What is the story mainly about?","What Snowflake does each day.","How to build a barn.","A trip to the beach."],["What does Snowflake eat?","oats and hay","cake and pie","fish and corn"]]},
+ {t:"Set Up the Tent",x:"Kim and her mom set up a tent. First they laid it flat on the grass. Then they put in the poles. The tent stood up tall! At night they could hear frogs. Kim slept well in the tent.",
+  q:[["What is the story mainly about?","Kim and her mom camp in a tent.","Kim gets a new pet frog.","Kim and her mom go to the store."],["What did they do first?","They laid the tent flat.","They put in the poles.","They went to sleep."]]},
+ {t:"The Bike Ride",x:"Fred got a new bike. It was black with a blue bell. He rode it on the path by the creek. A big truck went past, so Fred stopped. Then he rang his bell and rode home.",
+  q:[["What is the story mainly about?","Fred rides his new bike.","Fred drives a big truck.","Fred fixes his bell."],["Why did Fred stop?","A big truck went past.","He was hungry.","His bike broke."]]},
+ {t:"The Lost Glove",x:"Beth lost a glove in the snow. It was pink with a white star. She looked by the gate. She looked in the shed. Then her dog ran up with the glove in his mouth! Beth gave him a big hug.",
+  q:[["What is the story mainly about?","Beth looks for her lost glove.","Beth trains a new dog.","Beth makes a snowman."],["Who found the glove?","her dog","her mom","her friend"]]},
+ {t:"Seven Cats",x:"Jen wants to buy a cat. She goes to the pet shop with her mom. There are seven cats, and they are all very cute. An orange cat jumps into her lap and will not get down. \"I think this cat picked me,\" says Jen.",
+  q:[["What is the story mainly about?","Jen and a cat pick each other.","Jen sells her seven cats.","Jen loses her cat."],["What color is the cat that jumps in her lap?","orange","black","white"]]},
+ {t:"The Storm",x:"The sky got dark at the farm. Rain hit the roof of the barn. Snowflake did not like the loud noise. Her friend Star stood close to her all night. In the morning the sun was bright, and they ran out to play.",
+  q:[["What is the story mainly about?","Two ponies get through a storm together.","A farmer fixes a roof.","Snowflake wins a race."],["How did Star help?","She stood close to Snowflake.","She shut the barn door.","She ran away."]]},
+ {t:"The Bake Sale",x:"Max and Tess had a bake sale at school. First they made ten corn muffins. Tess set them on a tray. Max made a big sign. By the end of the day every muffin was gone! They gave the money to the class.",
+  q:[["What is the story mainly about?","Max and Tess sell muffins at school.","Max and Tess paint the school.","Max and Tess lose a tray."],["What did they do with the money?","They gave it to the class.","They got a new tray.","They bought a sign."]]}];
+const BREAKS=["Trot in place 10 times, like a pony!","Stretch up tall. Reach for an apple on a high tree.","Do 5 pony kicks behind you.","Shake your mane! Wiggle your head and arms.","Gallop around the room once, then sit back down.","Rub your hands fast, then put them on your eyes. Rest them."];
+
+/* ---------- speech ---------- */
+let S={days:{},miss:{},got:{},rate:.9};
+try{Object.assign(S,JSON.parse(DEMO.getItem('demo-read')||"{}"))}catch(e){}
+if(!S.got||typeof S.got!=="object")S.got={};
+/* a missed word clears after it is right on the first try twice */
+const need=w=>Math.max(0,(S.miss[w]||0)-Math.floor((S.got[w]||0)/2));
+const keep=()=>{try{DEMO.setItem('demo-read',JSON.stringify(S))}catch(e){}};
+let voice=null;
+const pickVoice=()=>{try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voice=vs.find(v=>/samantha|google us|jenny|aria|female/i.test(v.name))||vs[0]||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+let sayId=0;
+function say(t,r=1){const id=++sayId;return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res(id===sayId)}};
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=S.rate*r;if(voice)u.voice=voice;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,900+String(t).length*95/(S.rate*r))}catch(e){setTimeout(fin,300)}})}
+const hush=()=>{sayId++;try{speechSynthesis.cancel()}catch(e){}};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- word drawing: sound chunks, green start dot, glued blends, lit endings ---------- */
+const GR=["eigh","igh","tch","ck","sh","ch","th","wh","ng","nk","qu","ee","ea","oa","oo","ai","ay","oi","oy","ou","ow","ar","or","er","ir","ur","ie","ue","ew","ll","ss","ff"];
+const BL=/^(spl|spr|str|scr|[bcfgps]l|[bcdfgpt]r|s[cklmnptw])/;
+function chunks(w){const l=w.toLowerCase(),out=[];let i=0;while(i<w.length){const g=GR.find(g=>l.startsWith(g,i));const n=g?g.length:1;out.push(w.slice(i,i+n));i+=n}return out}
+function wordHTML(w,o={}){
+  const cs=chunks(w);let gl=0;if(o.glue){const m=w.toLowerCase().match(BL);if(m)gl=m[0].length}
+  let endFrom=cs.length;if(o.end){for(let k=cs.length-1;k>=0;k--){if(/[aeiouy]/i.test(cs[k])&&k<cs.length-1){endFrom=k+1;break}}if(endFrom>=cs.length)endFrom=cs.length-1}
+  let pos=0,h="",open=false;
+  cs.forEach((c,k)=>{if(gl&&pos===0){h+='<span class="glue">';open=true}
+    h+=`<span class="ch${o.end&&k>=endFrom?" end":""}">${o.slot===pos?'<span class="slot">?</span>':esc(c)}</span>`;pos+=c.length;
+    if(open&&pos>=gl){h+="</span>";open=false}});
+  if(open)h+="</span>";
+  return `<span class="wd">${h}</span>`}
+function slotWord(w,p){let h="";for(let i=0;i<w.length;i++)h+=i===p?'<span class="slot">?</span>':esc(w[i]);return `<span class="wd">${h}</span>`}
+async function sweep(el,ms=420){if(!el)return;const cs=[...el.querySelectorAll(".ch")];for(const c of cs){c.classList.add("lit");await wait(ms);c.classList.remove("lit")}}
+
+/* ---------- picking: words she missed come back more often ---------- */
+function pickW(list,key,n){return list.map(x=>({x,s:Math.random()+.7*Math.min(need(key(x)),3)})).sort((a,b)=>b.s-a.s).slice(0,n).map(o=>o.x)}
+const listen=t=>`<button class="listen" data-replay>${SPK}Listen</button><p class="ask">${t}</p>`;
+const wordChoices=(ws,o)=>ws.map(w=>({h:wordHTML(w,o),v:w}));
+const tip=(h)=>{const t=$("tip");t.innerHTML=h;t.hidden=false};
+
+const RIDES=[
+ {id:"blend",name:"Blend Barn",skill:"L and R blends (sl, gl, dr, br), no 'uh' between",badge:'<span class="glue">gl</span>ad',sub:"Glue two sounds",intro:"Listen. Find the word you hear.",
+  make:()=>pickW(BLENDS,x=>x[0],8).map(([w,...f])=>({key:w,speak:w,prompt:listen("Which word do you hear?"),choices:wordChoices([w,...f]),ans:w,
+   hint:async()=>{document.querySelectorAll(".choice:not(.no)").forEach(b=>b.innerHTML=wordHTML(b.dataset.v,{glue:1}));tip("Glue the first two sounds tight. No <b>uh</b> in the middle.");await say(w,.55)}}))},
+ {id:"ends",name:"Look to the End",skill:"Reading to the end of the word; letter order (stop/spot)",badge:'los<span class="endhl">t</span>',sub:"Start at the green dot",intro:"Start at the green dot. Read all the way to the end.",
+  make:()=>pickW(ENDS,x=>x[0],8).map(([w,...f])=>({key:w,speak:w,prompt:listen("Which word do you hear?"),choices:wordChoices([w,...f]),ans:w,
+   hint:async()=>{document.querySelectorAll(".choice:not(.no)").forEach(b=>b.innerHTML=wordHTML(b.dataset.v,{end:1}));tip("Start at the green dot. Look hard at the end of each word.");await say(w,.55)}}))},
+ {id:"vowel",name:"Vowel Corral",skill:"Short e and i; o, a and e mix-ups (fill/feel)",badge:'f<span class="slot">?</span>ll',sub:"Hear the middle sound",intro:"Listen to the middle sound. Pick the letter.",
+  make:()=>pickW(VOW,x=>x[0],8).map(([w,s])=>{const p=w.search(/[aeiou]/);return {key:w,speak:`${w}. ${s}`,prompt:`<div class="big">${slotWord(w,p)}</div><p class="ask"><button class="hear" data-replay aria-label="Hear the word">${SPK}</button>What sound is in the middle?</p>`,
+   choices:"aeiou".split("").map(v=>({h:`${VPIC[v][1]}${v}<small>${VPIC[v][0]}</small>`,v})),ans:w[p],cls:"vow",keep:1,done:w,
+   hint:async()=>{tip(`Say it slowly. Stretch the middle: ${esc(w.slice(0,p))}<b>${w[p].repeat(3)}</b>${esc(w.slice(p+1))}.`);await say(w,.5)}}})},
+ {id:"bd",name:"b or d Bed",skill:"b/d reversals",badge:'<span style="color:var(--glueb)">b</span>e<span style="color:var(--glueb)">d</span>',sub:"Make a bed with your hands",intro:"Listen. Is it b or d?",
+  make:()=>pickW(BD,x=>x,8).map(w=>{const ps=[...w].map((c,i)=>/[bd]/.test(c)?i:-1).filter(i=>i>=0);const p=pick(ps);return {key:w,speak:w,prompt:`<div class="big">${slotWord(w,p)}</div><p class="ask"><button class="hear" data-replay aria-label="Hear the word">${SPK}</button>b or d?</p>`,
+   choices:[{h:"b",v:"b"},{h:"d",v:"d"}],ans:w[p],cls:"two",done:w,
+   hint:async()=>{tip(`${BEDSVG}<span>Make a bed with your hands. <b>b</b> is first, <b>d</b> is last.</span>`);await say("Make a bed. b comes first, d comes last. "+w,.85)}}})},
+ {id:"sent",name:"Sentence Stable",skill:"Vowel teams (oo, oa, ai, igh, ie, ue) and r-controlled (ar, or, er, ir, ur) in sentences",badge:'The&nbsp;<span class="slot">moon</span>',sub:"Find the word that fits",intro:"Read the sentence. Find the word that fits.",
+  make:()=>pickW(SENT,x=>x[1],8).map(([s,a,...f])=>({key:a,speak:s.replace("___","blank"),prompt:`<div class="sent">${esc(s).replace("___",'<span class="blank">?</span>')}</div><p class="ask"><button class="hear" data-replay aria-label="Hear the sentence">${SPK}</button>Which word fits?</p>`,
+   choices:wordChoices([a,...f]),ans:a,after:s.replace("___",a),
+   hint:async()=>{tip("Try each word in the sentence. Which one makes sense?");for(const b of document.querySelectorAll(".choice:not(.no)")){b.classList.add("ok");if(!await say(s.replace("___",b.dataset.v),.85)){b.classList.remove("ok");return}b.classList.remove("ok");await wait(250)}}}))},
+ {id:"hfw",name:"Sight Word Sprint",skill:"Common heart words, fast (does, says, many, very, always)",badge:'very',sub:"Know it fast",intro:"Listen. Find the word fast!",
+  make:()=>sprintPool().map(([w,...f])=>{const mine=MY[w]&&MY[w].sentence;return {key:w,speak:w,prompt:listen(MY[w]?"Find your notebook word!":"Find it fast!"),choices:wordChoices([w,...f]),ans:w,fast:true,
+   after:mine?`${w}. Your sentence: ${mine}`:"",mean:mine?`<div class="mean"><span>${SPK}</span><div>Your sentence: <b>${esc(mine)}</b></div></div>`:"",
+   hint:async()=>{tip(`Spell it: <b>${esc(w.split("").join(" - "))}</b>`);await say(w+". "+w.split("").join(", ")+". "+w,.8)}}})},
+ {id:"brave",name:"Brave Reader",skill:"Trying unknown words (real or silly?), new vocabulary",badge:'glim?',sub:"Real word or silly word?",intro:"Read the word. Is it a real word or a silly word? Silly words are good practice too!",
+  make:()=>shuf([...pickW(REAL,x=>x[0],4).map(r=>({w:r[0],real:r})),...shuf(SILLY).slice(0,4).map(w=>({w}))]).map(({w,real})=>({key:w,speak:"Read it. Real or silly?",prompt:`<div class="big">${wordHTML(w)}</div><p class="ask"><button class="hear" data-replay aria-label="Hear the question">${SPK}</button>Real word or silly word?</p>`,
+   choices:[{h:"Real word",v:"real"},{h:"Silly word",v:"silly"}],ans:real?"real":"silly",cls:"two",
+   after:real?`${w}. ${w} means ${real[1]}.`:`${w}. That is a silly word. You read it!`,mean:real?`<div class="mean"><span>${real[2]}</span><div><b>${esc(w)}</b>: ${esc(real[1])}</div></div>`:"",
+   hint:async()=>{tip("Say each sound, left to right. Then glue them together.");await sweep(document.querySelector(".big .wd"),600)}}))},
+ {id:"story",name:"Story Trail",skill:"Short passages; what is it mainly about?",badge:'<svg viewBox="0 0 48 40" width="56" height="46" aria-hidden="true"><path d="M4 6c7-2 14-1 20 4v26c-6-5-13-6-20-4z" fill="var(--glue)" stroke="var(--glueb)" stroke-width="2"/><path d="M44 6c-7-2-14-1-20 4v26c6-5 13-6 20-4z" fill="var(--card)" stroke="var(--glueb)" stroke-width="2"/></svg>',sub:"Read a short story",intro:"",
+  make:()=>{const st=pickW(STORIES,x=>x.t,1)[0];const arr=st.q.map(([q,a,...f])=>({key:st.t,speak:q,prompt:`<div class="story small">${storyHTML(st)}</div><p class="ask"><button class="hear" data-replay aria-label="Hear the question">${SPK}</button>${esc(q)}</p>`,
+   choices:[a,...f].map(x=>({h:esc(x),v:x})),ans:a,cls:"txt",
+   hint:async()=>{tip("Look back at the story. Tap a word to hear it.");if(!await say(q))return;for(const b of document.querySelectorAll(".choice:not(.no)")){if(!await say(b.dataset.v,.9))return}}}));arr.story=st;return arr}}];
+
+let MY={};
+function foils(w){const all=[...new Set([...HFW.flat(),...Object.keys(MY)])].filter(x=>x!==w);
+  return shuf(all).map(x=>({x,s:(x[0]===w[0]?2:0)+(x.slice(-1)===w.slice(-1)?1:0)-Math.abs(x.length-w.length)})).sort((a,b)=>b.s-a.s).slice(0,2).map(o=>o.x)}
+function sprintPool(){const set=HFW.map(r=>r.slice());Object.keys(MY).forEach(w=>{if(!set.some(r=>r[0]===w))set.push([w,...foils(w)])});
+  return set.map(x=>({x,s:Math.random()+.7*Math.min(need(x[0]),3)+(MY[x[0]]?.9:0)})).sort((a,b)=>b.s-a.s).slice(0,8).map(o=>o.x)}
+function storyHTML(st){return st.x.match(/[^.!?]+[.!?]"?/g).map((s,i)=>`<span class="sen" data-s="${i}">${s.trim().split(/\s+/).map(w=>`<span class="tw" data-w="${esc(w.replace(/[^A-Za-z']/g,""))}">${esc(w)}</span>`).join(" ")}</span>`).join(" ")}
+
+/* ---------- a ride ---------- */
+/* only active time counts; a pause longer than a minute counts as one minute */
+function tick(){if(!R)return;const n=Date.now();R.act+=Math.min(n-R.seen,60000)/1000;R.seen=n}
+let R=null,busy=false,sessionRides=0;
+function track(){const n=R.items.length,d=R.done;$("track").innerHTML='<div class="rail"></div>'+Array.from({length:n+1},(_,i)=>`<i style="left:calc(${i/n} * (100% - 36px))"></i>`).join("")+PONYHEAD;$("me").style.left=`calc(${d/n} * (100% - 38px))`}
+function startRide(id){const rd=RIDES.find(r=>r.id===id);R={rd,items:rd.make(),i:0,done:0,first:0,missed:[],re:new Set(),act:0,seen:Date.now(),n:0};R.n=R.items.length;
+  $("rName").textContent=rd.name;$("ov").hidden=false;document.body.style.overflow="hidden";track();
+  if(R.items.story)showStory(R.items.story);else{$("stage").innerHTML=`<div class="done"><h2>${esc(rd.name)}</h2><p class="ask">${esc(rd.intro)}</p><button class="btn main" id="begin">Go!</button></div>`;say(rd.intro);$("begin").onclick=show}}
+function showStory(st){$("stage").innerHTML=`<h2 style="margin:0;font-size:30px">${esc(st.t)}</h2><p class="ask" style="font-size:19px">Read it yourself first. Tap a word if you get stuck.</p><div class="story" id="storyBox">${storyHTML(st)}</div>
+  <div class="row"><button class="btn" id="readMe">${SPK}Read it to me</button><button class="btn main" id="readDone">I read it!</button></div>`;
+  say("Read it yourself first. Tap a word if you get stuck.");
+  $("readMe").onclick=async()=>{const ss=[...document.querySelectorAll("#storyBox .sen")];for(const s of ss){s.classList.add("lit");const ok=await say(s.textContent,.85);s.classList.remove("lit");if(!ok)return}};
+  $("readDone").onclick=show}
+function show(){const it=R.items[R.i];busy=false;it.tries=0;
+  $("stage").innerHTML=`${it.prompt}<div class="choices ${it.cls||""}">${(it.keep?it.choices:shuf(it.choices)).map(c=>`<button class="choice" data-v="${esc(c.v)}">${c.h}</button>`).join("")}</div><div class="tip" id="tip" hidden></div>`;
+  it.at=Date.now();say(it.speak)}
+async function choose(b){const it=R.items[R.i];if(busy||b.disabled||b.classList.contains("ok"))return;const v=b.dataset.v;
+  if(v===it.ans){busy=true;b.classList.remove("show");b.classList.add("ok");
+    if(it.tries===0&&!R.re.has(it.key)){R.first++;if(S.miss[it.key])S.got[it.key]=(S.got[it.key]||0)+1;b.insertAdjacentHTML("beforeend",SHOE.replace('class="shoe"','class="shoe pop"'))}
+    if(it.done)document.querySelector(".big").innerHTML=wordHTML(it.done);
+    if(it.mean)$("tip").outerHTML=it.mean;
+    const fast=it.fast&&it.tries===0&&Date.now()-it.at<3500;
+    R.done++;track();
+    await say(it.after||(it.done?`Yes! ${it.done}.`:it.tries?`${it.ans}. You got it.`:pick(fast?["Fast!","Speedy pony!","Quick!"]:["Yes!","You got it!","Nice reading!","Great job!"])+(it.speak.length<12&&!fast?" "+it.ans:"")));
+    await wait(it.mean?1200:350);
+    R.i++;if(R.i<R.items.length)show();else finish();return}
+  it.tries++;b.classList.add("no");b.disabled=true;
+  if(it.tries===1){S.miss[it.key]=(S.miss[it.key]||0)+1;if(!R.missed.includes(it.key))R.missed.push(it.key);if(!R.re.has(it.key)&&R.rd.id!=="story"){R.re.add(it.key);R.items.push(it);track()}}
+  const left=[...document.querySelectorAll(".choice:not(.no)")];
+  if(it.tries>=2||left.length<=1){const a=left.find(x=>x.dataset.v===it.ans);if(a)a.classList.add("show");
+    await it.hint();if(!$("tip"))return;$("tip").insertAdjacentHTML("beforeend","<span><b>This one!</b> Tap it.</span>")}
+  else await it.hint()}
+function logRide(n){tick();R.saved=true;addRide({ride:R.rd.id,at:Date.now(),n,first:R.first,secs:Math.min(900,Math.round(R.act)),missed:R.missed.slice(0,12)})}
+function finish(){logRide(R.n);sessionRides++;const nx=nextRide();
+  $("stage").innerHTML=`<div class="done">${SCENE()}<h2>You did it!</h2><div class="shoerow">${SHOE.repeat(R.first)||""}</div><p class="ask">${R.first} horseshoe${R.first===1?"":"s"}!</p>
+   ${R.missed.length?`<p style="margin:0">Practice words. Tap to hear:</p><div class="chips">${R.missed.map(w=>`<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>`:""}
+   <div class="row"><button class="btn main" id="nextR">Next, ${nx.name}</button><button class="btn" id="again">Ride again</button><button class="btn" id="back">Back to the trail</button></div></div>`;
+  say(`You did it! ${R.first} horseshoes.`);$("again").onclick=()=>startRide(R.rd.id);$("back").onclick=closeRide;$("nextR").onclick=()=>{closeRide();if($("brk").hidden)startRide(nx.id);else afterBrk=nx.id}}
+let afterBrk=null;
+function closeRide(){hush();if(R&&!R.saved&&R.i>0)logRide(Math.min(R.i,R.n));$("ov").hidden=true;document.body.style.overflow="";R=null;render();if(sessionRides>0&&sessionRides%2===0&&!brkShown[sessionRides]){brkShown[sessionRides]=1;showBreak()}}
+const brkShown={};let brkT=null;
+function showBreak(){const t=pick(BREAKS);$("brkTxt").textContent=t;$("brk").hidden=false;let n=20;$("brkN").textContent=n;say("Pony break! "+t);clearInterval(brkT);brkT=setInterval(()=>{n--;$("brkN").textContent=Math.max(n,0);if(n<=0)clearInterval(brkT)},1000)}
+$("brkDone").onclick=()=>{clearInterval(brkT);hush();$("brk").hidden=true;if(afterBrk){const id=afterBrk;afterBrk=null;startRide(id)}};
+
+$("stage").addEventListener("click",e=>{const t=e.target;tick();
+  const c=t.closest(".choice");if(c)return choose(c);
+  if(t.closest("[data-replay]")&&R){const it=R.items[R.i];if(it)say(it.speak,R.rd.id==="hfw"||R.rd.id==="blend"||R.rd.id==="ends"?.85:1);return}
+  const w=t.closest(".tw");if(w){w.classList.add("lit");say(w.dataset.w,.8).then(()=>w.classList.remove("lit"));return}
+  const ch=t.closest(".chip");if(ch)say(ch.dataset.w,.8)});
+$("closeRide").onclick=closeRide;
+
+/* ---------- days, goal, streak ---------- */
+function addRide(rec){const d=today();const day=S.days[d]||(S.days[d]={date:d,secs:0,shoes:0,rides:[]});day.secs+=rec.secs;day.shoes+=rec.first;day.rides.push(rec);keep();save(d)}
+function streak(){let n=0;const d=new Date();const ok=k=>(S.days[k]?.secs||0)>=300;if(!ok(dstr(d)))d.setDate(d.getDate()-1);while(ok(dstr(d))){n++;d.setDate(d.getDate()-1)}return n}
+function nextRide(){const t=S.days[today()]?.rides||[];const cnt=id=>t.filter(r=>r.ride===id).length;const two=lastDays(14).flatMap(d=>d.rides||[]),old=id=>two.filter(r=>r.ride===id).length;return RIDES.slice().sort((a,b)=>cnt(a.id)-cnt(b.id)||old(a.id)-old(b.id))[0]}
+function render(){const day=S.days[today()]||{secs:0,shoes:0,rides:[]};const m=Math.floor(day.secs/60);
+  $("ringArc").setAttribute("stroke-dasharray",`${Math.min(100,m*20)} 100`);$("ringTxt").innerHTML=m>=10?"Super<br>day!":m>=5?"Goal<br>met!":`${m} of 5<br>min`;
+  $("shoesToday").textContent=day.shoes;$("streak").textContent=streak();
+  const nx=nextRide();$("goTxt").textContent=`Ride next: ${nx.name}`;$("goBtn").dataset.id=nx.id;
+  const cnt=id=>day.rides.filter(r=>r.ride===id);
+  $("trail").innerHTML=RIDES.map(r=>{const c=cnt(r.id);const sh=c.reduce((s,x)=>s+x.first,0);return `<button class="ride${r===nx?" next":""}" data-id="${r.id}">${r===nx?'<span class="tag">Next</span>':""}<div class="bd">${r.badge}</div><h3>${r.name}</h3><small>${r.sub}</small>${c.length?`<span class="shoes">${SHOE}<b>${sh}</b></span>`:""}</button>`}).join("");
+  if(!$("v-grown").hidden)renderGrown();if(!$("v-me").hidden)renderMe()}
+$("trail").onclick=e=>{const b=e.target.closest(".ride");if(b)startRide(b.dataset.id)};
+$("goBtn").onclick=()=>startRide($("goBtn").dataset.id);
+function showV(v){document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.v===v));["trail","me","grown"].forEach(x=>$("v-"+x).hidden=x!==v);if(v==="grown")renderGrown();if(v==="me")renderMe()}
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(b){hush();showV(b.dataset.v)}};
+$("grownBtn").onclick=()=>{showV("grown");scrollTo(0,0)};
+/* the child's page */
+const KID={blend:"Gluing sounds together",ends:"Reading to the end of a word",vowel:"Middle sounds",bd:"Telling b and d apart",sent:"Finding the word that fits",hfw:"Sight words",brave:"Trying new words",story:"Reading stories"};
+function renderMe(){const rs=lastDays(21).flatMap(d=>d.rides||[]),good=[],work=[];
+  RIDES.forEach(r=>{const x=rs.filter(q=>q.ride===r.id),n=x.reduce((s,q)=>s+q.n,0),f=x.reduce((s,q)=>s+Math.min(q.first,q.n),0);if(!n)return;const p=f/n;if(p>=.8&&(n>=8||r.id==="story"))good.push([p,KID[r.id]]);else if(p<.8)work.push({t:KID[r.id],attr:`data-ride="${r.id}"`,p})});
+  good.sort((a,b)=>b[0]-a[0]);work.sort((a,b)=>a.p-b.p);
+  if(work.length<2){const n=nextRide();if(!work.some(w=>w.attr.includes(`"${n.id}"`)))work.push({t:KID[n.id],attr:`data-ride="${n.id}"`,fresh:!rs.some(q=>q.ride===n.id)})}
+  const ws=Object.keys(S.miss).filter(w=>!STORIES.some(s=>s.t===w)),need5=ws.filter(w=>need(w)>0).slice(-6),won=ws.filter(w=>need(w)===0).length,all=Object.values(S.days).reduce((s,d)=>s+(d.shoes||0),0),d=new Date(),days=[];
+  for(let i=13;i>=0;i--){const q=new Date(d);q.setDate(q.getDate()-i);days.push(Math.floor((S.days[dstr(q)]?.secs||0)/60))}
+  $("v-me").innerHTML=mePage({days,goal:5,thing:"horseshoe",icon:SHOE,art:SCENE({stars:false}),count:`${all} horseshoe${all===1?"":"s"} so far${won?` and ${won} tricky word${won===1?"":"s"} learned`:""}.`,good:good.slice(0,4).map(x=>x[1]),goodNone:"Keep riding. Your strengths will show up here soon!",work:work.slice(0,3),
+    extra:need5.length?`<p style="margin-top:16px">Words I am learning. Tap to hear them.</p><div class="chips" style="margin-top:8px">${need5.map(w=>`<button class="chip" style="font-size:22px;padding:8px 18px" data-hear="${esc(w)}">${esc(w)}</button>`).join("")}</div>`:""})}
+$("v-me").onclick=e=>{const h=e.target.closest("[data-hear]"),r=e.target.closest("[data-ride]");if(h)say(h.dataset.hear,.9);else if(r)startRide(r.dataset.ride)};
+
+/* ---------- grown-ups ---------- */
+function lastDays(n){const out=[];const d=new Date();for(let i=0;i<n;i++){const k=dstr(d);if(S.days[k])out.push(S.days[k]);d.setDate(d.getDate()-1)}return out}
+function renderGrown(){const wk=lastDays(7);const rides=wk.flatMap(d=>d.rides||[]);const mins=Math.round(wk.reduce((s,d)=>s+(d.secs||0),0)/60);
+  $("weekLine").textContent=rides.length?`${mins} minutes on ${wk.length} day${wk.length===1?"":"s"}, ${rides.length} rides. Daily goal is 5 to 10 minutes.`:"No rides yet this week.";
+  const stat=id=>{const rs=rides.filter(r=>r.ride===id);const n=rs.reduce((s,r)=>s+r.n,0),f=rs.reduce((s,r)=>s+Math.min(r.first,r.n),0);return {c:rs.length,p:n?Math.round(100*f/n):null}};
+  $("rideTable").innerHTML=RIDES.map(r=>{const s=stat(r.id);return `<tr><td><b>${r.name}</b></td><td>${esc(r.skill)}</td><td class="n">${s.c}</td><td>${s.p===null?"":`<div class="bar"><i style="width:${s.p}%"></i></div>${s.p}%`}</td></tr>`}).join("");
+  const top=Object.keys(S.miss).filter(w=>!STORIES.some(s=>s.t===w)).map(w=>[w,need(w)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,24);
+  $("missChips").innerHTML=top.length?top.map(([w,n])=>`<button class="chip" data-w="${esc(w)}">${esc(w)} <small>×${n}</small></button>`).join(""):"<p>None yet.</p>";
+  const lines=RIDES.map(r=>{const s=stat(r.id);if(!s.c)return null;const mw=[...new Set(rides.filter(x=>x.ride===r.id).flatMap(x=>x.missed||[]))].slice(0,10);return `${r.name} (${r.skill}): ${s.c} ride${s.c===1?"":"s"}, ${s.p}% right on first try.${mw.length?" Missed: "+mw.join(", ")+".":""}`}).filter(Boolean);
+  const nt=RIDES.filter(r=>!lastDays(400).some(d=>(d.rides||[]).some(x=>x.ride===r.id))).map(r=>r.name);if(nt.length)lines.push("Not tried yet: "+nt.join(", ")+".");
+  $("report").textContent=rides.length?`Reading Ranch practice, last 7 days\n${mins} minutes on ${wk.length} days, ${rides.length} rides.\n\n${lines.join("\n")}`:"No rides yet this week.";
+  $("rate").value=S.rate}
+$("missChips").onclick=e=>{const c=e.target.closest(".chip");if(c)say(c.dataset.w,.8)};
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("report").textContent);$("copyMsg").textContent="Copied."}catch(e){$("copyMsg").textContent="Copy did not work here. Select the text below instead."}};
+$("rate").oninput=e=>{S.rate=+e.target.value;keep()};$("testVoice").onclick=()=>say("Snowflake trots to the barn.");
+
+
+let db=null;
+function save(d){if(!db)return;db.collection("log").doc(d).set(S.days[d]).catch(()=>{});db.collection("state").doc("miss").set({words:S.miss,got:S.got}).catch(()=>{})}
+render();
+(async()=>{let ready=false;const t=setTimeout(()=>{if(!ready)$("saveNote").textContent='This is a demo, so nothing is saved.'},10000);
+  try{db=await demoHost.use("db")}catch(e){db=null}
+  if(!db){clearTimeout(t);$("saveNote").textContent='This is a demo, so nothing is saved.';return}
+  const okDay=v=>v&&typeof v.date==="string"&&Array.isArray(v.rides)&&typeof v.secs==="number";
+  db.collection("log").onSnapshot(snap=>{const live=!snap.metadata.fromCache;if(live){ready=true;clearTimeout(t);$("saveNote").textContent=""}
+    const on={};snap.docs.forEach(d=>{const v=d.data();if(okDay(v)&&d.id===v.date)on[d.id]=v});
+    Object.entries(on).forEach(([k,v])=>{if(!S.days[k]||S.days[k].rides.length<v.rides.length)S.days[k]=v});
+    if(live)Object.keys(S.days).forEach(k=>{if(!on[k]||on[k].rides.length<S.days[k].rides.length)db.collection("log").doc(k).set(S.days[k]).catch(()=>{})});
+    keep();render()},()=>{clearTimeout(t);$("saveNote").textContent='This is a demo, so nothing is saved.'});
+  db.collection("mywords").onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const v=d.data();if(v&&typeof v.word==="string"&&/^[a-z]{1,15}$/i.test(v.word))m[v.word.toLowerCase()]={sentence:typeof v.sentence==="string"?v.sentence.slice(0,140):""}});MY=m},()=>{});
+  db.collection("state").doc("miss").onSnapshot(d=>{const v=d.data&&d.data();if(v&&v.words&&typeof v.words==="object"){let more=false;
+    for(const [w,n] of Object.entries(v.words)){if(typeof n==="number"&&n>(S.miss[w]||0))S.miss[w]=n}
+    const vg=v.got&&typeof v.got==="object"?v.got:{};for(const [w,n] of Object.entries(vg)){if(typeof n==="number"&&n>(S.got[w]||0))S.got[w]=n}
+    for(const [w,n] of Object.entries(S.got))if((vg[w]||0)<n)more=true;
+    for(const [w,n] of Object.entries(S.miss))if((v.words[w]||0)<n)more=true;
+    keep();if(more&&!d.metadata?.fromCache)db.collection("state").doc("miss").set({words:S.miss,got:S.got}).catch(()=>{})}},()=>{});
+})();
+}
+</script>
+</body>
+</html>
